@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXP-03 — Grayscale 24 | Slate & Silicon</title>
+  <meta name="description" content="Test what happens when color leaves your phone. EXP-03: Grayscale 24.">
+  <link rel="canonical" href="https://slateandsilicon.com/laboratory/exp-03/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="EXP-03 — Grayscale 24 | Slate & Silicon">
+  <meta property="og:description" content="Test what happens when color leaves your phone. EXP-03: Grayscale 24.">
+  <meta property="og:url" content="https://slateandsilicon.com/laboratory/exp-03/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="EXP-03 — Grayscale 24 | Slate & Silicon">
+  <meta name="twitter:description" content="Test what happens when color leaves your phone. EXP-03: Grayscale 24.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .exp-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .exp-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .exp-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .exp-ack {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      font-style: italic;
+      margin-top: 1.5rem;
+    }
+
+    .exp-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .exp-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .exp-body p:last-child { margin-bottom: 0; }
+
+    .exp-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .exp-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .exp-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .exp-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 24ch;
+    }
+
+    .exp-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 2rem 2rem 2rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .exp-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .exp-block p:last-child { margin-bottom: 0; }
+    .exp-block strong { color: var(--bone); font-weight: 400; }
+    .exp-block em { font-style: italic; color: var(--bone); }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .exp-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .exp-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- EXP PAGE -->
+<div class="z">
+  <div class="section">
+
+    <a href="/laboratory/" class="back-link">← The Laboratory</a>
+
+    <!-- HEADER -->
+    <div class="exp-header reveal">
+      <div class="exp-meta-row">
+        <span class="exp-badge">EXP-03</span>
+        <span class="exp-id">Grayscale 24</span>
+      </div>
+      <h1>The color you stopped seeing.</h1>
+      <p class="exp-lede">
+        Test what happens when the color leaves your phone.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="exp-body reveal">
+
+      <!-- THE EXPERIMENT (verbatim from CORE page, RP screenshot Oct 23) -->
+      <span class="exp-section-label" style="margin-top: clamp(3rem, 6vw, 5rem); display: block;">EXP-03 // The Experiment</span>
+
+      <p>This is the experiment as it runs in the 30-Day Attention Recovery Protocol.</p>
+
+      <div class="exp-block">
+        <p><strong>Purpose:</strong> Test whether the phone's visual familiarity feels different once color leaves the interface without changing anything else.</p>
+        <p><strong>Which device:</strong> Primary phone only.</p>
+        <p><strong>Duration:</strong> One full day.</p>
+        <p><strong>Condition:</strong> Wake to the grayscale phone and use it normally for the full day. Don't rearrange apps, silence notifications, add limits, or deliberately reduce use.</p>
+        <p><strong>Not a reduction exercise:</strong> Not a use-reduction exercise. Use the phone normally. The point is to change visual familiarity, not access.</p>
+        <p><strong>Observe:</strong> What feels different, if anything, when the phone's color is removed. If nothing felt different, grayscale mode may not be useful for you.</p>
+        <p><strong>Record:</strong> What was different or changed, if anything.</p>
+        <p><strong>Close / Carry:</strong> The experiment closes the next morning. Its results become available, if useful, for the rest of the protocol.</p>
+      </div>
+
+      <!-- HOW I RUN IT -->
+      <div class="exp-section">
+        <span class="exp-section-label">Operator 00 // How I Run It</span>
+
+        <p>I set grayscale the night before, so the phone is already gray when I wake up. Color goes back on that night, last thing before I call it a night. Waking up to the color back is how the day closes.</p>
+
+        <p>If I want to leave it on, I leave it on. That's an option, not part of the experiment.</p>
+
+        <p>Where the setting lives depends on your phone.</p>
+      </div>
+
+      <!-- FIELD NOTE: THE FIRST RUN -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // The First Run</span>
+
+      <p>This is my first run, a few years ago, early winter. It was under the original version, which ran during waking hours. One run, not a result.</p>
+
+      <p>It's one setting. Color goes out of the screen and nothing else changes.</p>
+
+      <p>It looked like an old phone. Black, white, grays. Like one of the first ones I ever had, the brick.</p>
+
+      <p>Calls and texts didn't change. The background was already black. The numbers were gray, the words were white. It worked the way it always worked.</p>
+
+      <p>The change was on the home screen. Icons I'd known for years looked generic. The whole screen felt dull.</p>
+
+      <p>Creator content didn't change. Someone holding a phone, filming something they're doing. Same video in black and white. The ads were where I saw it. They lost the <em>what is this.</em> They became something to wait out, or skip.</p>
+      </div>
+
+      <!-- PULL -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // Recognition</span>
+
+        <div class="obs-block">
+          <p>You don't read the name of the app. You look for the bright blue one. The half green, half yellow one. A big red button with a letter on it.</p>
+          <p>You don't realize you've memorized it until the color is gone.</p>
+        </div>
+      </div>
+
+      <p>I hadn't realized how I'd sorted them, either. Function first: work, entertainment, information. Then color. The ones I use most sit where my right thumb lands. In grayscale none of that told me anything. It all sat at the same level.</p>
+
+      <p>Then came a moment where nothing was going on. I picked up the phone and my thumb went where it always goes. The muscle memory was there. The recognition wasn't. I opened what I thought was Facebook, just to kill a couple of minutes.</p>
+
+      <p>It was Gmail. And there were people I owed a reply.</p>
+
+      <p>I answered a couple. I didn't go back to Facebook. When I looked up, it felt like about fifteen minutes had gone by. That's a stretch that would have gone into the gravity well.</p>
+
+      <p>Gmail, Ymail, Facebook and Instagram all sit in the same area of my home screen. Maybe it was the color. Maybe it was the neighbor. It happened once. I don't know which it was.</p>
+
+      <!-- PULL -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // Unintended</span>
+
+        <div class="obs-block">
+          <p>I didn't decide to be purposeful. I was looking for something to do, and it happened anyway.</p>
+        </div>
+      </div>
+
+      <p>The rest of the day was normal use with one change. It felt like I checked less and less as the day went on.</p>
+
+      <p>When I did check, nothing held me there. It read like a white paper. An e-reader. A couple of keywords and I'd stop and read. Otherwise the phone looked broken, or off. It wasn't entertainment at all.</p>
+
+      <p>The urge to open an app just to see what a notification was for faded. I'd pick up the phone, read it, put it down. <em>It was a phone.</em></p>
+
+      <p>I didn't want the color back until after work. Then I got home, into The Leak, the stretch of the day where attention goes without permission, and I wanted my feeds. A couple of ads got me to stop and watch. And I noticed that once it was entertainment, the color mattered.</p>
+
+      <p>So I turned it back on, to enjoy them.</p>
+
+      <!-- ONE RUN, NOT A RESULT -->
+      <div class="exp-section">
+        <span class="exp-section-label">EXP-03 // One Run, Not a Result</span>
+        <h2>Take out the color. Watch what it was holding.</h2>
+
+        <div class="exp-block">
+          <p>This is one run, mine. Not a result.</p>
+          <p>For some people, grayscale does nothing. For others it lands hard. There aren't really extremes. It's a scale, and explaining it doesn't do it justice. <strong>You have to run it and see it.</strong></p>
+          <p>It felt like I checked less. That's what it felt like, not a count.</p>
+          <p>It isn't if you do this, this will happen. It's a tool in the kit.</p>
+        </div>
+      </div>
+
+      <!-- FIELD NOTE: CLOSING -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Roman Prime — Operator 00</span>
+
+        <div class="obs-block">
+          <p>When the color came back, I didn't notice it as vibrant.</p>
+          <p>Only that it had been missing. Then it was normal again.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <div class="exp-footer reveal">
+      <div class="exp-footer-meta">
+        <span>Roman Prime — Operator 00  //  EXP-03</span>
+        <span>Filed: 2026 // Status: Finalized</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

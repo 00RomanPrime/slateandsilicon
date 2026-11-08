@@ -84,6 +84,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/grayscale-phone-experiment/</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- ARCHIVE: The Dispatch, numbered issues 001-008 (retired format, preserved as published) -->
   <url>

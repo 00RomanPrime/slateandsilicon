@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>What a Grayscale Phone Tests — Slate & Silicon</title>
+  <meta name="description" content="Grayscale phone experiment: what changes when color leaves the screen, what it doesn't test, and how Slate &amp; Silicon runs EXP-03 Grayscale 24.">
+  <meta name="keywords" content="grayscale phone experiment, grayscale phone, digital detox, attention recovery">
+  <link rel="canonical" href="https://slateandsilicon.com/log/grayscale-phone-experiment/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="What a Grayscale Phone Tests — Slate & Silicon">
+  <meta property="og:description" content="Grayscale gets suggested as a way to use the phone less. EXP-03 tests something narrower.">
+  <meta property="og:url" content="https://slateandsilicon.com/log/grayscale-phone-experiment/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="What a Grayscale Phone Tests — Slate & Silicon">
+  <meta name="twitter:description" content="Grayscale gets suggested as a way to use the phone less. EXP-03 tests something narrower.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What a Grayscale Phone Tests",
+    "description": "Grayscale phone experiment: what changes when color leaves the screen, what it doesn't test, and how Slate & Silicon runs EXP-03 Grayscale 24.",
+    "url": "https://slateandsilicon.com/log/grayscale-phone-experiment/",
+    "datePublished": "2026-11-09T09:00:00-05:00",
+    "dateModified": "2026-11-09T09:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Roman Prime",
+      "url": "https://slateandsilicon.com/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slate & Silicon",
+      "url": "https://slateandsilicon.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://slateandsilicon.com/logo/logo-light.svg"
+      }
+    },
+    "image": "https://slateandsilicon.com/assets/images/og-default.png",
+    "mainEntityOfPage": "https://slateandsilicon.com/log/grayscale-phone-experiment/",
+    "citation": {
+      "@type": "ScholarlyArticle",
+      "name": "Is life brighter when your phone is not? The efficacy of a grayscale smartphone intervention addressing digital well-being",
+      "author": ["C. A. Dekker", "S. E. Baumgartner"],
+      "datePublished": "2024",
+      "isPartOf": "Mobile Media and Communication",
+      "sameAs": "https://doi.org/10.1177/20501579231212062"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .issue-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .issue-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .issue-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .issue-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .issue-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .issue-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .issue-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .issue-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .issue-body p:last-child { margin-bottom: 0; }
+
+    .issue-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .issue-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .issue-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .issue-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .issue-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 22ch;
+    }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .issue-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .issue-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .issue-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .issue-cta-secondary {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .issue-cta-secondary:hover {
+      color: var(--blue);
+      border-color: var(--blue-line);
+    }
+
+    .issue-subscribe {
+      background: rgba(232,226,214,.016);
+      border: 1px solid var(--line);
+      padding: 2rem;
+      margin-top: clamp(3rem, 6vw, 5rem);
+      max-width: 640px;
+    }
+
+    .issue-subscribe p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    /* inline link + citation (added for grayscale-phone-experiment) */
+    .issue-body p a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blue-line);
+    }
+    .issue-body p a:hover { border-bottom-color: var(--blue); }
+    .issue-body p.issue-ref {
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- POST -->
+<div class="z">
+  <div class="section">
+
+    <!-- HEADER -->
+    <div class="issue-header reveal">
+      <div class="issue-meta-row">
+        <span class="issue-badge">Field Report</span>
+        <span class="issue-id">November 9, 2026</span>
+        <span class="issue-id">4 min read</span>
+      </div>
+      <h1>What a Grayscale Phone Tests.</h1>
+      <p class="issue-lede">
+        Grayscale gets suggested as a way to use the phone less. EXP-03 tests something narrower.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="issue-body reveal">
+
+      <p>The usual pitch for grayscale is that a gray screen is a boring screen, and a boring screen gets picked up less.</p>
+
+      <p>EXP-03 Grayscale 24 doesn't make that pitch. It tests how familiar the phone looks. Nothing else changes. You don't rearrange apps, silence notifications, add limits or try to use the phone less. The phone works the same. It stops looking the way you know it.</p>
+
+      <div class="issue-section">
+        <span class="issue-section-label">What Color Was Doing</span>
+        <h2>What color was doing.</h2>
+
+        <p>This part is from my first run, a few years ago, early winter, under the original version, which ran during waking hours. One run.</p>
+
+        <p>You don't read the name of the app. You look for the bright blue one. The half green, half yellow one. A big red button with a letter on it.</p>
+
+        <p>You don't realize you've memorized it until the color is gone.</p>
+
+        <p>I hadn't realized how I'd sorted them, either. Function first: work, entertainment, information. Then color. The ones I use most sit where my right thumb lands. In grayscale none of that told me anything. Every icon sat at the same level.</p>
+
+        <p>My thumb still went where it always goes. The recognition wasn't there. I opened what I thought was Facebook. It was Gmail.</p>
+
+        <p>Gmail, Ymail, Facebook and Instagram all sit in the same area of my home screen. Maybe it was the color. Maybe it was the neighbor. It happened once. I don't know which it was.</p>
+      </div>
+
+      <div class="issue-section">
+        <span class="issue-section-label">What Changed And What Didn't</span>
+        <h2>What changed and what didn't.</h2>
+
+        <p>Calls and texts worked the way they always worked. The background was already black. The numbers were gray, the words were white. It looked like an old phone, like one of the first ones I ever had.</p>
+
+        <p>The change was on the home screen. Icons I'd known for years looked generic. The whole screen felt dull.</p>
+
+        <p>Creator content didn't change. Same video, black and white. Ads were where I saw it. They lost the “what is this.” They became something to wait out, or skip.</p>
+
+        <p>It felt like I checked less and less as the day went on. That's what it felt like. It isn't a count.</p>
+
+        <p>When I did check, nothing held me there. It read like a white paper. An e-reader. A couple of keywords and I'd stop and read. Otherwise the phone looked broken, or off. The urge to open an app just to see what a notification was for faded.</p>
+      </div>
+
+      <div class="issue-section">
+        <span class="issue-section-label">Where I Put The Color Back</span>
+        <h2>Where I put the color back.</h2>
+
+        <p>I didn't want the color back until after work. Then I wanted my feeds. A couple of ads got me to stop and watch. Once it was entertainment, the color mattered.</p>
+
+        <p>So I turned it back on.</p>
+      </div>
+
+      <div class="issue-section">
+        <span class="issue-section-label">How The Experiment Runs</span>
+        <h2>How the experiment runs.</h2>
+
+        <p>One full day, on your primary phone only. The phone goes gray the night before, so it's already gray when you wake up. Use it normally for the full day. Don't deliberately reduce use. Color goes back on the night of, and the experiment closes the next morning.</p>
+
+        <p>I leave it on if I want to. That's my practice, not part of the experiment.</p>
+      </div>
+
+      <div class="issue-section">
+        <span class="issue-section-label">What One Run Can't Tell You</span>
+        <h2>What one run can't tell you.</h2>
+
+        <p>This is one run, mine. Not a result. For some people grayscale does nothing. For others it lands hard. If nothing felt different, grayscale mode may not be useful for you.</p>
+
+        <p>It isn't if you do this, this will happen. It's a tool in the kit.</p>
+
+        <p>The full conditions and what to record are on the <a href="/laboratory/exp-03/">EXP-03 Grayscale 24 page</a>.</p>
+
+        <p>When the color came back, I didn't notice it as vibrant. Only that it had been missing. Then it was normal again.</p>
+      </div>
+
+      <div class="issue-section">
+        <span class="issue-section-label">Further Reading</span>
+        <h2>Further reading.</h2>
+
+        <p>Grayscale studies tend to measure screen time, which EXP-03 doesn't ask for. One of them is still worth knowing about.</p>
+
+        <p>In 2024, Dekker and Baumgartner tracked 84 people's phone use for two weeks: one baseline week, then one week in grayscale. Daily screen time fell by about 20 minutes. Daily unlocks didn't change. The authors read that as deep-rooted checking habits. They also reported more perceived control over phone use, and less perceived overuse, online vigilance and stress. Productivity and sleep quality didn't change.</p>
+
+        <p>One study, 84 people, one week in grayscale. It measured use. My sense of checking less was a feeling, not a count, and the two don't confirm each other.</p>
+
+        <p class="issue-ref">Dekker, C. A., &amp; Baumgartner, S. E. (2024). Is life brighter when your phone is not? The efficacy of a grayscale smartphone intervention addressing digital well-being. <em>Mobile Media and Communication, 12</em>(3), 688–708. <a href="https://doi.org/10.1177/20501579231212062" target="_blank" rel="noopener">https://doi.org/10.1177/20501579231212062</a></p>
+      </div>
+
+    </div>
+
+    <!-- TRANSMISSION FOOTER -->
+    <div class="issue-footer reveal">
+      <div class="issue-footer-meta">
+        <span>Roman Prime — Operator 00</span>
+      </div>
+    </div>
+
+    <!--
+      SUBSCRIBE NUDGE — INTENTIONALLY DISABLED.
+      Reactivate once traffic warrants it (RP, Oct 2026). Not tied to the
+      prior Dispatch cadence question — that product is retired. If
+      reactivated, this needs its own capture copy, not Dispatch's.
+
+    <div class="issue-subscribe reveal">
+      <p>{{SUBSCRIBE_COPY}}</p>
+      <a href="https://slate-silicon.kit.com/0c7c8b09a2" class="content-cta">Subscribe</a>
+    </div>
+    -->
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

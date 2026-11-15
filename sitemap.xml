@@ -59,6 +59,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://slateandsilicon.com/laboratory/exp-04/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://slateandsilicon.com/laboratory/exp-05/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -87,6 +92,12 @@
   <url>
     <loc>https://slateandsilicon.com/log/grayscale-phone-experiment/</loc>
     <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/context-switch-audit/</loc>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

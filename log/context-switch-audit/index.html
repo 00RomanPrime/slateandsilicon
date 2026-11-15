@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>What a Context Switch Audit Counts — Slate &amp; Silicon</title>
+  <meta name="description" content="Context switch audit: a one-day paper tally of every time attention changes digital surface, what it counts, and what it doesn't ask. EXP-04 from Slate &amp; Silicon.">
+  <meta name="keywords" content="context switch audit, context switching, task switching, attention recovery, digital interruption, digital detox">
+  <link rel="canonical" href="https://slateandsilicon.com/log/context-switch-audit/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="What a Context Switch Audit Counts — Slate &amp; Silicon">
+  <meta property="og:description" content="EXP-04 counts one thing: the act of changing attention. Not what it cost, and not where it landed.">
+  <meta property="og:url" content="https://slateandsilicon.com/log/context-switch-audit/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="What a Context Switch Audit Counts — Slate &amp; Silicon">
+  <meta name="twitter:description" content="EXP-04 counts one thing: the act of changing attention. Not what it cost, and not where it landed.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What a Context Switch Audit Counts",
+    "description": "Context switch audit: a one-day paper tally of every time attention changes digital surface, what it counts, and what it doesn't ask. EXP-04 from Slate & Silicon.",
+    "url": "https://slateandsilicon.com/log/context-switch-audit/",
+    "datePublished": "2026-11-16T09:00:00-05:00",
+    "dateModified": "2026-11-16T09:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Roman Prime",
+      "url": "https://slateandsilicon.com/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slate & Silicon",
+      "url": "https://slateandsilicon.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://slateandsilicon.com/logo/logo-light.svg"
+      }
+    },
+    "image": "https://slateandsilicon.com/assets/images/og-default.png",
+    "mainEntityOfPage": "https://slateandsilicon.com/log/context-switch-audit/",
+    "citation": {
+      "@type": "ScholarlyArticle",
+      "name": "Stop Fiddling With Your Phone and Go Offline: People Experiencing High Information Overload Have Sparse Online Sessions",
+      "author": [
+        "H. Lassila",
+        "T. Aledavood",
+        "J. Kulshrestha",
+        "J. Lindqvist"
+      ],
+      "datePublished": "2026",
+      "isPartOf": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+      "sameAs": "https://doi.org/10.1145/3772318.3790822"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .issue-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .issue-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .issue-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .issue-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .issue-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .issue-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .issue-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .issue-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .issue-body p:last-child { margin-bottom: 0; }
+
+    .issue-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .issue-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .issue-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .issue-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .issue-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 22ch;
+    }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .issue-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .issue-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .issue-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .issue-cta-secondary {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .issue-cta-secondary:hover {
+      color: var(--blue);
+      border-color: var(--blue-line);
+    }
+
+    .issue-subscribe {
+      background: rgba(232,226,214,.016);
+      border: 1px solid var(--line);
+      padding: 2rem;
+      margin-top: clamp(3rem, 6vw, 5rem);
+      max-width: 640px;
+    }
+
+    .issue-subscribe p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    /* inline link + citation */
+    .issue-body p a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blue-line);
+    }
+    .issue-body p a:hover { border-bottom-color: var(--blue); }
+    .issue-body p.issue-ref {
+      font-size: 0.85em;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- POST -->
+<div class="z">
+  <div class="section">
+
+    <!-- HEADER -->
+    <div class="issue-header reveal">
+      <div class="issue-meta-row">
+        <span class="issue-badge">Field Report</span>
+        <span class="issue-id">November 16, 2026</span>
+        <span class="issue-id">4 min read</span>
+      </div>
+      <h1>What a Context Switch Audit Counts.</h1>
+      <p class="issue-lede">
+        EXP-04 counts one thing: the act of changing attention. Not what it cost, and not where it landed.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="issue-body reveal">
+
+      <p>I work in public. Large areas, a lot of people, and phones go off that aren't mine. Other people's messages, calls, whatever.</p>
+
+      <p>I check mine anyway.</p>
+
+      <p>I know it's their phone. I check mine. Even though the surface isn't on, that is the digital surface. By instinct, you almost stop what you're doing when you hear a phone go off. You check if it's yours when you know it's not.</p>
+
+      <p>Where I work is what made it visible to me. That's my condition, not everyone's.</p>
+
+      <p>Last week's experiment ended on something I never worked out. My thumb opened the wrong app on a phone gone gray, and I don't know why. The cause stayed hidden. The act didn't.</p>
+
+      <p>This week's experiment counts the act.</p>
+
+      <div class="issue-section">
+        <h2>How the audit runs.</h2>
+
+        <p>The instrument is a piece of paper.</p>
+
+        <p>You carry it for one waking day and make one mark every time your attention changes to, from, or between a digital surface. A switch counts whatever set it off. Another person's phone going off counts if it pulls you from what you were doing to your own phone. You don't sort the marks. You don't timestamp them. You don't stop to work out what any of them meant. At the end of the day you write down the total, and the total is the finding.</p>
+
+        <p>That's the whole experiment. Day seven of the protocol. A folded piece of paper and a pen. Mine goes in the clip on a marker lid. I always have a pen or a marker on me.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What The Cost of Switching kept.</h2>
+
+        <p>Earlier this year we published a week of content on context switching, called The Cost of Switching. Every day in it priced a switch as a loss.</p>
+
+        <p>It kept one column.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>The smallest ones.</h2>
+
+        <p>The first thing the count made visible was how small the smallest ones are.</p>
+
+        <p>The first time I ran it, I didn't count looking for my phone. I remember saying to myself, no, that doesn't count, I was looking for my phone. When I ran it again, I counted it. Not really a panic all the time. Mostly a pocket check. Is it over there where I left it charging. Where's my phone.</p>
+
+        <p>It's one a lot of people don't count. I mean, why? It pulls your attention from whatever you're doing.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What the count added.</h2>
+
+        <p>Not every pull netted out negative.</p>
+
+        <p>One kind I mark is the just-in-case check, while I'm waiting on somebody. You text a person, you give them a couple of minutes, you check. Email runs a little longer. A couple of hours, then you look. And if you leave the thread open, it won't give you an alert, because you're in an active chat. It's very situational.</p>
+
+        <p>Most of those checks find nothing. Maybe one in ten finds something. That's my estimate, not a count.</p>
+
+        <p>The one that paid off: I'd pressed the volume down to the bottom without realizing it, and the phone was silenced. I don't use vibrate. I hadn't heard back in a while, so I checked, and there was an icon saying a message was waiting. The phone was muted. That's where it paid off.</p>
+
+        <p>I'm not going to build a rule out of one instance. But it is the instance, and a one-column count has nowhere to put it.</p>
+
+        <p>The misses do have a cost. The cost is attention residue. The check turns up nothing and it's on my mind now. I'll check it later. I'll check it in a minute. It's in the back of my mind.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What the audit doesn't ask.</h2>
+
+        <p>So what separates a pull that nets something from one that doesn't? I'm not really sure anything does. The closest I have is where you ended up.</p>
+
+        <p>Notice what that is not. Our own prompt in August asked people to sort each switch as it happened: chosen, requested, automatic, avoidant, unclear. Every one of those is about what started it. Mine is about where it landed.</p>
+
+        <p>The audit doesn't ask either question. It pulls forward the act of changing attention, and in some cases focus. The consequence is a separate issue. The task you switched into is a separate issue. The audit counts the act.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>Why the total moves.</h2>
+
+        <p>The totals move a lot between runs. No two days are exactly the same, whether it's a work day or a relaxed, non-structured one.</p>
+
+        <p>Where it does bleed is when marking the switch becomes its own metric. I absolutely changed my behavior after the first run, once I had a baseline to compare against. The background thought was: is this more than last time. Does that count, or does it count as one long switch or multiple. I always went with my first instinct, to not taint the sample as much as possible.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>A number with no consequence.</h2>
+
+        <p>There is no good or bad number here. The audit is observe and report. It scores nothing, assigns no countermeasure, and asks you to continue nothing afterward.</p>
+
+        <p>The full conditions and what to record are on the <a href="/laboratory/exp-04/">EXP-04 Context Switch Audit page</a>.</p>
+
+        <p>This is a standalone experiment. The number has no consequence, so be truthful.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>Further reading.</h2>
+
+        <p>Others have looked at returns rather than hours. In 2026, researchers at Aalto University followed the web and app use of 277 people for seven months and paired it with surveys on how overloaded they felt. Repetitive, short-duration use of devices set the most overloaded people apart from everyone else, with a large effect. The most overloaded weren't the heaviest users.</p>
+
+        <p>One study, and an observational one. It can't say the returns cause the overload, and it didn't test an audit like this. A one-day paper tally and months of logged sessions don't confirm each other.</p>
+
+        <p class="issue-ref">Lassila, H., Aledavood, T., Kulshrestha, J., &amp; Lindqvist, J. (2026). Stop Fiddling With Your Phone and Go Offline: People Experiencing High Information Overload Have Sparse Online Sessions. In <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI '26)</em>. ACM. <a href="https://doi.org/10.1145/3772318.3790822" target="_blank" rel="noopener">https://doi.org/10.1145/3772318.3790822</a></p>
+      </div>
+
+    </div>
+
+    <!-- TRANSMISSION FOOTER -->
+    <div class="issue-footer reveal">
+      <div class="issue-footer-meta">
+        <span>Roman Prime — Operator 00</span>
+      </div>
+    </div>
+
+    <!--
+      SUBSCRIBE NUDGE — INTENTIONALLY DISABLED.
+      Reactivate once traffic warrants it (RP, Oct 2026). Not tied to the
+      prior Dispatch cadence question — that product is retired. If
+      reactivated, this needs its own capture copy, not Dispatch's.
+
+    <div class="issue-subscribe reveal">
+      <p>{{SUBSCRIBE_COPY}}</p>
+      <a href="https://slate-silicon.kit.com/0c7c8b09a2" class="content-cta">Subscribe</a>
+    </div>
+    -->
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

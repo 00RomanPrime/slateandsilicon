@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXP-04 — Context Switch Audit | Slate &amp; Silicon</title>
+  <meta name="description" content="One waking day, one piece of paper, and a mark for every time your attention changes surface. EXP-04: Context Switch Audit.">
+  <link rel="canonical" href="https://slateandsilicon.com/laboratory/exp-04/">
+  <meta name="keywords" content="context switching, task switching, attention recovery, digital interruption, digital detox">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="EXP-04 — Context Switch Audit | Slate &amp; Silicon">
+  <meta property="og:description" content="One waking day, one piece of paper, and a mark for every time your attention changes surface. EXP-04: Context Switch Audit.">
+  <meta property="og:url" content="https://slateandsilicon.com/laboratory/exp-04/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="EXP-04 — Context Switch Audit | Slate &amp; Silicon">
+  <meta name="twitter:description" content="One waking day, one piece of paper, and a mark for every time your attention changes surface. EXP-04: Context Switch Audit.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .exp-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .exp-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .exp-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .exp-ack {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      font-style: italic;
+      margin-top: 1.5rem;
+    }
+
+    .exp-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .exp-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .exp-body p:last-child { margin-bottom: 0; }
+
+    .exp-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .exp-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .exp-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .exp-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 24ch;
+    }
+
+    .exp-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 2rem 2rem 2rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .exp-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .exp-block p:last-child { margin-bottom: 0; }
+    .exp-block strong { color: var(--bone); font-weight: 400; }
+    .exp-block em { font-style: italic; color: var(--bone); }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .exp-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .exp-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- EXP PAGE -->
+<div class="z">
+  <div class="section">
+
+    <a href="/laboratory/" class="back-link">← The Laboratory</a>
+
+    <!-- HEADER -->
+    <div class="exp-header reveal">
+      <div class="exp-meta-row">
+        <span class="exp-badge">EXP-04</span>
+        <span class="exp-id">Context Switch Audit</span>
+      </div>
+      <h1>The ones you talk yourself out of.</h1>
+      <p class="exp-lede">
+        One waking day, one piece of paper, and a mark for every time your attention changes surface.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="exp-body reveal">
+
+      <!-- THE EXPERIMENT (D-02 pass Nov 14; fields not yet checked against shipped CORE Day 7) -->
+      <span class="exp-section-label" style="margin-top: clamp(3rem, 6vw, 5rem); display: block;">EXP-04 // The Experiment</span>
+
+      <p>This is the experiment as it runs in the 30-Day Attention Recovery Protocol.</p>
+
+      <div class="exp-block">
+        <p><strong>Purpose:</strong> Observe and report how many times your attention switches context during one full waking day when a digital surface is involved.</p>
+        <p><strong>Which device:</strong> Any of them. The audit is not about one device; it is about the switch.</p>
+        <p><strong>Duration:</strong> One full waking day.</p>
+        <p><strong>Start point:</strong> As soon after waking as you remember to start. The morning counts.</p>
+        <p><strong>Condition:</strong> Keep a notepad or a paper tally within reach. Make one mark for every context switch you honestly notice. Count switches to a digital surface, from a digital surface, and between digital surfaces. Routine necessities do not automatically count unless your attention actually switched.</p>
+        <p>A switch counts whatever set it off. Another person's phone going off counts if it pulls you from what you were doing to your own phone.</p>
+        <p>Do not categorize, explain, timestamp, or analyze the marks during the day. Do not reconstruct switches you missed.</p>
+        <p><strong>Not a score:</strong> There is no good or bad number here. Nothing is being graded and no countermeasure is assigned at the end. The audit observes and reports.</p>
+        <p><strong>Observe:</strong> The act of changing attention, and in some cases focus. Not the consequence. Not the task you switched into. Those are separate questions and this experiment does not ask them.</p>
+        <p><strong>Record:</strong> At the end of the waking day, one line: Today, I recorded ____ context switches.</p>
+        <p><strong>Close / Carry:</strong> The active audit closes at the end of the day. The total may be incomplete, because switches you did not notice cannot be counted, and it remains the central finding anyway. The number and your awareness of it stay available for later comparison. No ongoing tally carries forward.</p>
+      </div>
+
+      <!-- HOW I RUN IT -->
+      <div class="exp-section">
+        <span class="exp-section-label">Operator 00 // How I Run It</span>
+
+        <p>It has to be a paper tally. That's kind of the point of context switching.</p>
+
+        <p>Mine is a piece of paper folded up. My job and my personal life, I always have a pen or a marker on me, so I wad up the paper and put it in the little clip most lids have. Pen and paper right there. Pull it out.</p>
+      </div>
+
+      <!-- FIELD NOTE: THE FIRST RUN -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // The First Run</span>
+
+        <p>My first official run of this was not all that long ago. I've been running something like it pretty much throughout this whole process of Slate &amp; Silicon. Attention and cognitive recovery meant figuring out where any of it starts, and that turned into a lot of study of what pulls attention and what those pulls result in.</p>
+
+        <p>So the first run was pretty much curiosity.</p>
+
+        <p>What follows is from my own runs. Mine, not a finding.</p>
+      </div>
+
+      <!-- OBSERVATION: THE SMALLEST ONE -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // The Smallest One</span>
+
+        <div class="obs-block">
+          <p>The first time through, I didn't count it. I remember saying to myself, no, that doesn't count, I was looking for my phone.</p>
+
+          <p>When I ran it again, I counted it.</p>
+
+          <p>Looking for your phone. Not really a panic all the time. Mostly a pocket check. Is it over there where I left it charging. Where's my phone.</p>
+
+          <p>It's one a lot of people don't count. I mean, why? It pulls your attention from whatever you're doing.</p>
+
+          <p>That's the smallest invisible attention pull I caught.</p>
+        </div>
+      </div>
+
+      <!-- OBSERVATION: NOT MINE -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // Not Mine</span>
+
+        <div class="obs-block">
+          <p>I work in public. Large areas, a lot of people, and phones go off. Other people's messages, calls, whatever.</p>
+
+          <p>A very strange thing happened, and I don't think a lot of people notice it. Even though I know it's their phone that went off, I check mine.</p>
+
+          <p>Even though the surface isn't on, that is the digital surface. By instinct, you almost stop what you're doing when you hear a phone go off. You check if it's yours when you know it's not.</p>
+
+          <p>Where I work is what made it visible to me. That's my condition, not everyone's.</p>
+        </div>
+      </div>
+
+      <!-- A NUMBER, NOT A VERDICT -->
+      <div class="exp-section">
+        <h2>A Number, Not a Verdict</h2>
+
+        <div class="exp-block">
+          <p>The total moves a lot between runs. No two days are exactly the same, whether it's a work day or a relaxed, non-structured one.</p>
+
+          <p>The number mattered to me after the audit was complete, not so much while I was recording. It's not a judgment, it's a measure. You observe and report.</p>
+
+          <p>This is an instrument, not a result. It doesn't promise an outcome, and it doesn't ask you to continue anything.</p>
+        </div>
+      </div>
+
+      <!-- FIELD NOTE: CLOSING -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Roman Prime — Operator 00</span>
+
+        <div class="obs-block">
+          <p>The number has no consequence.</p>
+          <p>So be truthful.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <div class="exp-footer reveal">
+      <div class="exp-footer-meta">
+        <span>Roman Prime — Operator 00  //  EXP-04</span>
+        <span>Filed: 2026 // Status: Live — Needs Review</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

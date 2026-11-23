@@ -68,6 +68,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://slateandsilicon.com/laboratory/exp-06/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 
   <!-- ARTICLES (long-form, newest first). Add each new article above the
        previous one and keep the /log/ index entry first in this section. -->
@@ -98,6 +103,12 @@
   <url>
     <loc>https://slateandsilicon.com/log/context-switch-audit/</loc>
     <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/why-cant-i-read-anymore/</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

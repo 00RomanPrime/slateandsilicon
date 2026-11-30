@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXP-08 — Notification Kill | Slate &amp; Silicon</title>
+  <meta name="description" content="Turn every notification off, then turn back on only what needs to reach you right away. EXP-08: Notification Kill.">
+  <link rel="canonical" href="https://slateandsilicon.com/laboratory/exp-08/">
+  <meta name="keywords" content="turn off notifications, which notifications to turn off, phantom vibration, phone notifications, digital detox">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="EXP-08 — Notification Kill | Slate &amp; Silicon">
+  <meta property="og:description" content="Turn every notification off, then turn back on only what needs to reach you right away. EXP-08: Notification Kill.">
+  <meta property="og:url" content="https://slateandsilicon.com/laboratory/exp-08/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="EXP-08 — Notification Kill | Slate &amp; Silicon">
+  <meta name="twitter:description" content="Turn every notification off, then turn back on only what needs to reach you right away. EXP-08: Notification Kill.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .exp-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .exp-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .exp-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .exp-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .exp-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .exp-body p:last-child { margin-bottom: 0; }
+
+    .exp-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .exp-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .exp-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .exp-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 24ch;
+    }
+
+    .exp-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 2rem 2rem 2rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .exp-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .exp-block p:last-child { margin-bottom: 0; }
+    .exp-block strong { color: var(--bone); font-weight: 400; }
+    .exp-block em { font-style: italic; color: var(--bone); }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .exp-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .exp-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- EXP PAGE -->
+<!-- Copy: SS-D02-EXP08-LABORATORY-PAGE-D02-PASS (Nov 29). Deploys before the Week 4 article, same push (Decision 035). -->
+<div class="z">
+  <div class="section">
+
+    <a href="/laboratory/" class="back-link">← The Laboratory</a>
+
+    <!-- HEADER -->
+    <div class="exp-header reveal">
+      <div class="exp-meta-row">
+        <span class="exp-badge">EXP-08</span>
+        <span class="exp-id">Notification Kill</span>
+      </div>
+      <h1>Turn the alerts off. Keep the phone.</h1>
+      <p class="exp-lede">
+        People can still reach you. Everything else has to earn its way back.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="exp-body reveal">
+
+      <!-- THE EXPERIMENT (lifted from CORE pp. 33-35 with RP's Nov 29 rulings, per D-02 pass Nov 29) -->
+      <span class="exp-section-label" style="margin-top: clamp(3rem, 6vw, 5rem); display: block;">EXP-08 // The Experiment</span>
+
+      <p>This is the experiment as it runs in the 30-Day Attention Recovery Protocol.</p>
+
+      <div class="exp-block">
+        <p><strong>Purpose:</strong> Let app alerts stop deciding when your attention changes, by turning off everything that isn't a genuine, immediate need.</p>
+        <p><strong>Which device:</strong> Your primary phone.</p>
+        <p><strong>Duration:</strong> One setup day, then four days held.</p>
+        <p><strong>Condition:</strong> On setup day, turn off every notification. All of them: alerts, banners, sounds, badges, and lock-screen previews. Then turn back on only the channels that genuinely need to reach you right away. That usually means calls, texts, and one-on-one messages from people; video calls; work alerts if your job requires them; and anything for safety, medical, accessibility, or emergencies.</p>
+        <p><strong>Leave off by default:</strong> Promotions and marketing, news and content updates, social activity notices, recommended and suggested content, app-generated reminders (streaks, badges, summaries), engagement prompts, and routine inbox notices. Generally, any "something happened" alert.</p>
+        <p><strong>Not on autopilot:</strong> Don't leave a channel on just because it's familiar. A work app isn't automatically necessary; immediate delivery has to be actually required. Don't disable anything genuinely needed for safety, medical, accessibility, or emergency use.</p>
+        <p><strong>Not a limit:</strong> Every app stays installed. Nothing is locked. You can open anything, any time. This removes alerts, not access.</p>
+        <p><strong>Observe:</strong> Which alerts feel difficult to turn off, and why.</p>
+        <p><strong>Record:</strong> Setup day: which channels you turned back on, which alerts were hardest to turn off, and what stayed off by default. Each held day, a short note: did you reach for the phone expecting something to be there? Which apps did you still open on purpose?</p>
+        <p><strong>Close / Carry:</strong> Setup closes the same night. The quiet holds for four days. At the end, you decide what comes back. The settings may stay as they are by choice.</p>
+      </div>
+
+      <!-- FIELD NOTE: THE FIRST RUN -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // The First Run</span>
+
+        <p>The first Notification Kill I ran was way before Slate &amp; Silicon was even considered.</p>
+
+        <p>I was working twelve- to fourteen-hour shifts, and I realized I spent most of them somehow engaged on social media. So, as a last option, I'm like, I got to shut these notifications off and get to work, because it's mostly interaction more than just scrolling.</p>
+
+        <p>The hardest one was Facebook, and by extension, Facebook Messenger. Gen X, my generation, that's kind of more our speed.</p>
+      </div>
+
+      <!-- OBSERVATION: HUMAN TO HUMAN -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // Human to Human</span>
+
+        <div class="obs-block">
+          <p>One major detail that's kind of glossed over: Notification Kill basically targets contact no person started.</p>
+
+          <p>Messaging and calls stay on, for that reason. Unless it's a robo, whatever, those stay on because they're interaction. Human to human, one-on-one.</p>
+        </div>
+      </div>
+
+      <!-- OBSERVATION: THE GROUP CHAT -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // The Group Chat</span>
+
+        <div class="obs-block">
+          <p>The group chat is a tricky one. It's human, but it's not one-on-one. It's one continuous chat, and it's usually people kvetching. Trying to really set something up, not so much.</p>
+
+          <p>So honestly, that did go off.</p>
+
+          <p>If it was something that required my attention, I would get a text: hey, are you paying attention to the chat? Or even a phone call if it was something. So it's not a sort of safety issue.</p>
+        </div>
+      </div>
+
+      <!-- OBSERVATION: WHAT EARNED ITS WAY BACK -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // What Earned Its Way Back</span>
+
+        <div class="obs-block">
+          <p>What stayed off for good, honestly, was anything entertainment. Gaming, video sites. Most of the time, it's just "look at me." Literally.</p>
+
+          <p>What did earn its way back: TikTok. It did earn its way back.</p>
+        </div>
+      </div>
+
+      <!-- OBSERVATION: AFTER YOU CLOSE IT -->
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // After You Close It</span>
+
+        <div class="obs-block">
+          <p>Did I catch myself reaching? Yes. The phantom buzz, or did I forget something. Especially with interactions.</p>
+
+          <p>You get that sort of attention residue from what you were doing. You post your post, send your message, whatever, then close it on purpose. It's not the anticipation of seeing a reply. It stays in your head because you're now part of what could be a long thread or a post.</p>
+        </div>
+      </div>
+
+      <!-- FLAT URGENCY -->
+      <div class="exp-section">
+        <h2>Flat Urgency</h2>
+
+        <div class="exp-block">
+          <p>Every alert can arrive the same way. A game reminder and a message from your boss get the same buzz, the same banner. It's all the same.</p>
+
+          <p>That's flat urgency. Notification Kill doesn't fix it. It gives each alert a chance to earn its way back.</p>
+
+          <p>This is an instrument, not a result. It doesn't promise an outcome, and it doesn't ask you to keep it going.</p>
+        </div>
+      </div>
+
+      <!-- FIELD NOTE: CLOSING -->
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Roman Prime — Operator 00</span>
+
+        <div class="obs-block">
+          <p>If it's important, someone will get a hold of you.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <div class="exp-footer reveal">
+      <div class="exp-footer-meta">
+        <span>Roman Prime — Operator 00  //  EXP-08</span>
+        <span>Filed: 2026 // Status: Live — Needs Review</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

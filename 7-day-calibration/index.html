@@ -1,1 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 7-Day Calibration — Slate & Silicon</title>
+  <meta name="description" content="One week of self-guided experiments. A reading on Day 1, one condition changed each day, the same reading on Day 7. Nothing is scored.">
+  <!-- HELD until go-live: remove this line when the Etsy listing is live. -->
+  <meta name="robots" content="noindex">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slate & Silicon">
+<meta property="og:title" content="The 7-Day Calibration — Slate & Silicon">
+<meta property="og:description" content="Five experiments between two readings. One week, self-guided. Nothing is scored.">
+<meta property="og:url" content="https://slateandsilicon.com/7-day-calibration/">
+<meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@slate.silicon">
+<meta name="twitter:title" content="The 7-Day Calibration — Slate & Silicon">
+<meta name="twitter:description" content="Five experiments between two readings. One week, self-guided. Nothing is scored.">
+<meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+  <link rel="canonical" href="https://slateandsilicon.com/7-day-calibration/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    /* ── 7-DAY CALIBRATION SELL PAGE ───────────────────────
+       Same chrome as /attention-recovery-protocol/ (ticker, spec
+       table, day list) so the product pages match until the site
+       reskin. Content from D-02's Dec 4 description, aligned to CORE.
+       HELD: noindex, not in the sitemap, not linked anywhere.
+       Go-live checklist is at the bottom of this file.
+    ──────────────────────────────────────────────────────── */
+
+    body {
+      background-image: none;
+      background-color: var(--bunker);
+    }
+
+    body::before,
+    body::after { display: none; }
+
+    .sell-wrap {
+     max-width: 760px;
+     padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(5rem, 10vw, 8rem);
+    }
+
+    .sell-tag {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .sell-wrap h1 { margin-bottom: 1rem; }
+
+    .sell-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      line-height: 1.75;
+      margin-bottom: clamp(4rem, 8vw, 6rem);
+    }
+
+    .sell-block { margin-bottom: 1.75rem; }
+
+    .sell-block p {
+      font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+      color: var(--muted);
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .sell-block p:last-child { margin-bottom: 0; }
+
+    .sell-block p strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .sell-rule {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+
+    /* Field Note aside */
+    .field-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0;
+    }
+
+    .field-note p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem) !important;
+      color: var(--muted);
+      line-height: 1.85;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 0 !important;
+    }
+
+    .field-note strong {
+      color: var(--bone);
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    /* What's inside — spec table */
+    .spec-table {
+      border: 1px solid var(--line);
+      margin: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      color: var(--slate);
+      text-transform: uppercase;
+      padding: 0.85rem 1rem;
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+
+    .spec-value {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      line-height: 1.6;
+    }
+
+    .spec-value.amber { color: var(--blue); }
+
+    /* Phase list */
+    .phase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin: clamp(2rem, 4vw, 3rem) 0;
+    }
+
+    .phase-item {
+      background: var(--bunker);
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .phase-code {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .phase-name {
+      font-size: 0.9rem;
+      color: var(--bone);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .phase-name span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    .phase-days {
+      font-family: var(--mono);
+      font-size: 0.52rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* CTA block */
+    .sell-cta {
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .sell-cta-note {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      margin-top: 1rem;
+    }
+
+    .sell-price {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--bone);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+
+    .sell-price span {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--slate);
+      letter-spacing: 0.1em;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3.5rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+
+    /* TICKER — product spec register */
+    .sell-ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+      padding: 0.55rem 0;
+    }
+
+    .sell-ticker-inner {
+      display: inline-block;
+      animation: ticker 70s linear infinite;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .sell-ticker-inner b {
+      color: var(--blue);
+      font-weight: 400;
+      margin: 0 0.5rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="sell-ticker" aria-hidden="true">
+  <span class="sell-ticker-inner">
+    SS-CALIBRATION <b>//</b> 7 Days <b>//</b> 5 Experiments <b>//</b> 2 Readings <b>//</b> Fillable + Print PDF <b>//</b> US Letter <b>//</b> Analog <b>//</b> No App <b>//</b> No Account <b>//</b>
+    SS-CALIBRATION <b>//</b> 7 Days <b>//</b> 5 Experiments <b>//</b> 2 Readings <b>//</b> Fillable + Print PDF <b>//</b> US Letter <b>//</b> Analog <b>//</b> No App <b>//</b> No Account <b>//</b>
+  </span>
+</div>
+
+<div class="z">
+  <div class="section">
+    <div class="sell-wrap reveal">
+
+      <span class="sell-tag">One-Week Protocol</span>
+
+      <h1>The 7-Day<br>Calibration.</h1>
+
+      <p class="sell-sub">Five experiments between two readings.</p>
+
+      <!-- BLOCK 1 — RECOGNITION -->
+      <div class="sell-block">
+        <p>You pick the phone up to check one thing. Then you're somewhere else, and you can't find the part in between.</p>
+      </div>
+
+      <!-- BLOCK 2 — WHAT IT IS -->
+      <div class="sell-block">
+        <p>The 7-Day Calibration is one week of self-guided experiments. On Day 1 you take a reading of yesterday: how many notifications came in, how long the screen was on, how many times you picked the phone up, and how often you felt the pull to check.</p>
+        <p>Then you change one condition a day and write down what happened. On Day 7 you take the same reading and lay it over the first. <strong>Nothing is scored.</strong></p>
+      </div>
+
+      <div class="field-note">
+        <p><strong>Field Note — Roman Prime:</strong> I built this for myself first, because nothing I found was honest about what the problem actually was.</p>
+      </div>
+
+      <hr class="sell-rule">
+
+      <!-- SPEC TABLE — confirmed facts only (D-06 Product & Offer Control) -->
+      <div class="spec-table">
+        <div class="spec-row">
+          <span class="spec-label">Duration</span>
+          <span class="spec-value amber">7 days</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Experiments</span>
+          <span class="spec-value amber">5, between two readings</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Format</span>
+          <span class="spec-value">Two PDFs, 15 pages each, US Letter. Fillable (89 fields) and print.</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">You need</span>
+          <span class="spec-value">A phone with Screen Time (iPhone) or Digital Wellbeing (Android). A pen, or a PDF viewer that supports forms.</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">System</span>
+          <span class="spec-value">Analog. No app. No account.</span>
+        </div>
+      </div>
+
+      <div class="sell-block">
+        <p>The week:</p>
+      </div>
+
+      <div class="phase-list">
+        <div class="phase-item">
+          <span class="phase-code">Day 1</span>
+          <div class="phase-name">The first reading</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 2</span>
+          <div class="phase-name">Grayscale</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 3</span>
+          <div class="phase-name">Notification Kill, setup</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 4</span>
+          <div class="phase-name">The Analog Anchor
+            <span>Notification Kill keeps running underneath.</span>
+          </div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 5</span>
+          <div class="phase-name">Evening Shutdown</div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 6</span>
+          <div class="phase-name">The Feed Closes
+            <span>With The Expanse Hour.</span>
+          </div>
+        </div>
+        <div class="phase-item">
+          <span class="phase-code">Day 7</span>
+          <div class="phase-name">The second reading</div>
+        </div>
+      </div>
+
+      <div class="sell-block">
+        <p>Every day follows the same shape: a clear condition, what stays protected, a place to record what actually happened, and what carries into tomorrow.</p>
+        <p>Also in the workbook: the Attention Ecology Map, one map with two readings, a solid line before anything changes and a dashed line over it on Day 7. A channel guide for Day 3, to sort what stays on from what goes off. The Expanse page, which explains the log you keep at the bottom of every day. And a Day 7 close: what you ran, what you'd run again, one plain finding.</p>
+      </div>
+
+      <hr class="sell-rule">
+
+      <!-- BLOCK 3 — HOW IT RUNS -->
+      <div class="sell-block">
+        <p><strong>One at a time.</strong> Each day is one experiment.</p>
+        <p><strong>Setbacks get recorded, not repaired.</strong> Miss a condition, write down what happened, go on to the next day.</p>
+        <p><strong>Safety, medical, caregiving, and work needs come first.</strong></p>
+        <p><strong>You set the times.</strong></p>
+      </div>
+
+      <hr class="sell-rule">
+
+      <!-- BLOCK 4 — WHY THIS IS DIFFERENT -->
+      <div class="sell-block">
+        <p>It isn't a planner or a checklist, and it doesn't ask you to use the phone less. It asks you to change one condition and look.</p>
+        <p>There's no target shape and no right answer. The only thing your second reading gets compared to is your first.</p>
+        <p>Built from <a href="/attention-recovery-protocol/">the 30-Day Attention Recovery Protocol</a>, as a complete week with its own start and finish.</p>
+      </div>
+
+      <!-- CTA
+           HELD: no price and no buy link until the Etsy listing is live.
+           At go-live, replace this block's contents with:
+             <div class="sell-price">$27</div>
+             <a href="[ETSY LISTING URL]" class="content-cta" target="_blank" rel="noopener noreferrer">Get the 7-Day Calibration →</a>
+           Plain price only: no "founding," no step wording, no badge (D-06 quiet-price rule). -->
+      <div class="sell-cta">
+        <p class="sell-cta-note">Coming at the New Year</p>
+        <p class="sell-cta-note">Two PDFs &nbsp;//&nbsp; US Letter &nbsp;//&nbsp; Instant download &nbsp;//&nbsp; Single-household license</p>
+        <p class="sell-cta-note">A self-guided protocol for structured attention experiments. Not medical, psychological, legal, financial, or clinical advice.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
+<!-- GO-LIVE CHECKLIST (D-04, when the Etsy listing is live)
+     1. Remove the robots noindex line in <head>.
+     2. Swap the HELD CTA block for the price + Etsy button (see the comment above it).
+     3. sitemap.xml: add /7-day-calibration/ under OFFERINGS, and drop the
+        "7-Day Protocol is intentionally excluded" note.
+     4. store/index.html: add the Calibration card linking here or to Etsy.
+     5. store/7day-detox/index.html: point the redirect here instead of /starting-position/.
+     6. indexnow-payload.json: add https://slateandsilicon.com/7-day-calibration/.
+-->

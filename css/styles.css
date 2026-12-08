@@ -440,8 +440,8 @@ p { color: var(--muted); }
 .ticker { display: none; }
 /* SITE TICKER — shared component, all pages. Width-safe: content is
    duplicated back-to-back and animates 0 → -50%, so it loops cleanly
-   regardless of viewport or text length. Separate from .sell-ticker
-   on /detox-planner/ — that one stays untouched. */
+   regardless of viewport or text length. The old /detox-planner/
+   page and its .sell-ticker are retired. */
 .site-ticker {
   overflow: hidden;
   white-space: nowrap;

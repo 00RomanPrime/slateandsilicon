@@ -176,8 +176,9 @@
   <!-- STORE (routes straight to the Etsy listings).
        The 7-Day Protocol is intentionally excluded until its own page is live
        and indexable. A noindex page in the sitemap sends contradictory signals.
-       Redirected or retired paths (/detox-planner/, /store/focus-sprint/) do not
-       belong here either. -->
+       Retired paths (/detox-planner/, /store/focus-sprint/, /store/7day-detox/)
+       do not belong here either. /store/7day-detox/ is a redirect stub to
+       /starting-position/; the other two no longer exist. -->
   <url>
     <loc>https://slateandsilicon.com/store/</loc>
     <changefreq>monthly</changefreq>

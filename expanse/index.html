@@ -73,6 +73,28 @@
 
     .expanse-body p:last-child { margin-bottom: 0; }
 
+    .expanse-index {
+      margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+    }
+    .expanse-index ul {
+      list-style: none;
+      margin: .9rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem;
+    }
+    .expanse-index a {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--bone);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blue-line);
+    }
+    .expanse-index a:hover { color: var(--blue); }
+    #field-note, #week-4, #week-5 { scroll-margin-top: 110px; }
+
     .expanse-body strong {
       color: var(--bone);
       font-weight: 400;
@@ -176,7 +198,17 @@
 <div class="z">
   <div class="section">
 
-    <div class="expanse-hero reveal">
+    <!-- INDEX: one line per entry, notebook order (oldest first). Add a line for each new week. -->
+    <nav class="expanse-index" aria-label="Index">
+      <p class="tag">Index</p>
+      <ul>
+        <li><a href="#field-note">Field Note</a></li>
+        <li><a href="#week-4">Week 4</a></li>
+        <li><a href="#week-5">Week 5</a></li>
+      </ul>
+    </nav>
+
+    <div class="expanse-hero reveal" id="field-note">
       <p class="tag">Field Note // Roman Prime</p>
       <p class="lede">
         The experiments are designed to reduce what's running you.
@@ -328,7 +360,7 @@
 
       <span class="expanse-break"></span>
 
-      <p class="tag">Field Note // Roman Prime // Week 4</p>
+      <p class="tag" id="week-4">Field Note // Roman Prime // Week 4</p>
 
       <p>Four weeks ago the phone was ambient. Always in the periphery. Always available. Always pulling. The idle minutes — waiting, transitioning, winding down — all of them fed the loop.</p>
 
@@ -343,6 +375,25 @@
       <p>The work didn't create more time. It just stopped competing with the loop for the time that was already there.</p>
 
       <p class="tag" style="margin-top: 0.5rem;">— RP // Week 4 // Operator 00</p>
+
+      <span class="expanse-break"></span>
+
+      <!-- WEEK 5 (Dec 2026): SS-ARC2-W5-EXPANSE-WEEK5-ENTRY-FINAL -->
+      <p class="tag" id="week-5">Field Note // Roman Prime // Week 5</p>
+
+      <p>The Expanse has always been here.</p>
+
+      <p>When you've worked through something, it stops weighing on you. Attention is finite. It also lets go once a thing is resolved, and you can move on to the next.</p>
+
+      <p>The part of your mind that was seeking input finds what it's looking for out here. A smell. A craving for something you haven't had in a while. The desk you sit at every day, and the texture you've been in front of for a very long time without noticing.</p>
+
+      <p>The best screen made can't compete with it.</p>
+
+      <p>It's like a fog. Everything that needed your attention was in it. When those things step aside, it parts, and the Expanse is more visible.</p>
+
+      <p>Even a half step is a step in the right direction, I guess.</p>
+
+      <p class="tag" style="margin-top: 0.5rem;">— RP // Week 5 // Operator 00</p>
 
       <span class="expanse-break"></span>
 

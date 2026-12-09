@@ -823,3 +823,36 @@ p { color: var(--muted); }
 .footer-links a[href="/store/"]:hover {
   color: var(--bone);
 }
+
+/* PHONE NAV (D-04, Dec 2026): two rows at phone width instead of running off-screen.
+   Row 1: logo + Get Starting Position. Row 2: the four links, spread edge to edge.
+   CSS only; no page markup changes. Delete this block to roll back. */
+@media (max-width: 720px) {
+  .nav-container {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 16px 8px;
+    row-gap: 8px;
+  }
+  .nav-right { display: contents; }
+  .logo { order: 1; }
+  .nav-cta { order: 2; padding: .5rem .7rem; font-size: .66rem; letter-spacing: .08em; }
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .nav-links a { font-size: .66rem; letter-spacing: .08em; }
+}
+@media (max-width: 360px) {
+  .logo img { height: 24px; }
+  .nav-cta { padding: .45rem .55rem; font-size: .6rem; letter-spacing: .06em; }
+  .nav-links a { font-size: .6rem; letter-spacing: .06em; }
+}
+/* PHONE HEADLINES (D-04, Dec 2026): keep the longest single word on screen.
+   Before this, 16vw / 4rem minimums pushed words like LABORATORY past the screen edge. */
+@media (max-width: 720px) {
+  h1 { font-size: clamp(2.4rem, 10.5vw, 5.4rem); }
+  .page-hero h1 { font-size: clamp(2.5rem, 11vw, 9rem); }
+}

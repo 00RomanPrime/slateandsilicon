@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The 7-Day Calibration — Slate & Silicon</title>
   <meta name="description" content="One week of self-guided experiments. A reading on Day 1, one condition changed each day, the same reading on Day 7. Nothing is scored.">
-  <!-- HELD until go-live: remove this line when the Etsy listing is live. -->
-  <meta name="robots" content="noindex">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Slate & Silicon">
@@ -38,8 +36,8 @@
        Same chrome as /attention-recovery-protocol/ (ticker, spec
        table, day list) so the product pages match until the site
        reskin. Content from D-02's Dec 4 description, aligned to CORE.
-       HELD: noindex, not in the sitemap, not linked anywhere.
-       Go-live checklist is at the bottom of this file.
+       LIVE Dec 2026: indexed, in the sitemap, linked from /store/.
+       Etsy listing 4639465908, $27 (plain price, D-06 quiet-price rule).
     ──────────────────────────────────────────────────────── */
 
     body {
@@ -440,14 +438,17 @@
         <p>Built from <a href="/attention-recovery-protocol/">the 30-Day Attention Recovery Protocol</a>, as a complete week with its own start and finish.</p>
       </div>
 
-      <!-- CTA
-           HELD: no price and no buy link until the Etsy listing is live.
-           At go-live, replace this block's contents with:
-             <div class="sell-price">$27</div>
-             <a href="[ETSY LISTING URL]" class="content-cta" target="_blank" rel="noopener noreferrer">Get the 7-Day Calibration →</a>
-           Plain price only: no "founding," no step wording, no badge (D-06 quiet-price rule). -->
+      <!-- CTA -->
       <div class="sell-cta">
-        <p class="sell-cta-note">Coming at the New Year</p>
+        <div class="sell-price">$27</div>
+        <a
+          href="https://www.etsy.com/listing/4639465908"
+          class="content-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get the 7-Day Calibration →
+        </a>
         <p class="sell-cta-note">Two PDFs &nbsp;//&nbsp; US Letter &nbsp;//&nbsp; Instant download &nbsp;//&nbsp; Single-household license</p>
         <p class="sell-cta-note">A self-guided protocol for structured attention experiments. Not medical, psychological, legal, financial, or clinical advice.</p>
       </div>
@@ -481,12 +482,3 @@
 
 </body>
 </html>
-<!-- GO-LIVE CHECKLIST (D-04, when the Etsy listing is live)
-     1. Remove the robots noindex line in <head>.
-     2. Swap the HELD CTA block for the price + Etsy button (see the comment above it).
-     3. sitemap.xml: add /7-day-calibration/ under OFFERINGS, and drop the
-        "7-Day Protocol is intentionally excluded" note.
-     4. store/index.html: add the Calibration card linking here or to Etsy.
-     5. store/7day-detox/index.html: point the redirect here instead of /starting-position/.
-     6. indexnow-payload.json: add https://slateandsilicon.com/7-day-calibration/.
--->

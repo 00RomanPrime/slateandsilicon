@@ -41,6 +41,13 @@
   </url>
 
   <url>
+    <loc>https://slateandsilicon.com/7-day-calibration/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://slateandsilicon.com/focus-sprint/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -174,10 +181,9 @@
   </url>
 
   <!-- STORE (routes straight to the Etsy listings).
-       The 7-Day Protocol is intentionally excluded until its own page is live
-       and indexable. A noindex page in the sitemap sends contradictory signals.
-       Redirected or retired paths (/detox-planner/, /store/focus-sprint/) do not
-       belong here either. -->
+       Retired paths (/detox-planner/, /store/focus-sprint/, /store/7day-detox/)
+       do not belong here either. /store/7day-detox/ is a redirect stub to
+       /7-day-calibration/; the other two no longer exist. -->
   <url>
     <loc>https://slateandsilicon.com/store/</loc>
     <changefreq>monthly</changefreq>
@@ -212,6 +218,24 @@
   <url>
     <loc>https://slateandsilicon.com/log/can-you-get-your-attention-span-back/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/who-sets-the-default/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/youre-not-behind/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://slateandsilicon.com/log/eu-right-to-disconnect/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

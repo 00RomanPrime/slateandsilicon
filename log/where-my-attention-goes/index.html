@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>How Do I Find Out Where My Attention Actually Goes? — Slate &amp; Silicon</title>
+  <meta name="description" content="How I guessed a day of screen time, notifications and pickups, then checked the phone's record. What the numbers could and couldn't tell me.">
+  <meta name="keywords" content="how to see where my attention goes, screen time on iPhone, Digital Wellbeing on Android, how many times do I pick up my phone, screen time estimate vs actual">
+  <link rel="canonical" href="https://slateandsilicon.com/log/where-my-attention-goes/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="How Do I Find Out Where My Attention Actually Goes? — Slate &amp; Silicon">
+  <meta property="og:description" content="How I guessed a day of screen time, notifications and pickups, then checked the phone's record. What the numbers could and couldn't tell me.">
+  <meta property="og:url" content="https://slateandsilicon.com/log/where-my-attention-goes/">
+  <meta property="og:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="How Do I Find Out Where My Attention Actually Goes? — Slate &amp; Silicon">
+  <meta name="twitter:description" content="How I guessed a day of screen time, notifications and pickups, then checked the phone's record. What the numbers could and couldn't tell me.">
+  <meta name="twitter:image" content="https://slateandsilicon.com/assets/images/og-default.png">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How do I find out where my attention actually goes?",
+    "description": "How I guessed a day of screen time, notifications and pickups, then checked the phone's record. What the numbers could and couldn't tell me.",
+    "url": "https://slateandsilicon.com/log/where-my-attention-goes/",
+    "datePublished": "2026-12-26T07:30:00-05:00",
+    "dateModified": "2026-12-26T07:30:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "Roman Prime",
+      "url": "https://slateandsilicon.com/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Slate & Silicon",
+      "url": "https://slateandsilicon.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://slateandsilicon.com/logo/logo-light.svg"
+      }
+    },
+    "image": "https://slateandsilicon.com/assets/images/og-default.png",
+    "mainEntityOfPage": "https://slateandsilicon.com/log/where-my-attention-goes/",
+    "about": ["Attention", "Screen Time", "Digital Wellbeing"]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .issue-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .issue-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .issue-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+    .issue-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+    .issue-header h1 { margin-bottom: 1.5rem; }
+    .issue-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+    .issue-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+    .issue-body p:last-child { margin-bottom: 0; }
+    .issue-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+    .issue-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 22ch;
+    }
+    .issue-summary {
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      background: rgba(232,226,214,.016);
+      padding: 1.75rem 2rem;
+      margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+    }
+    .issue-summary-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .issue-body .issue-summary p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--bone);
+      line-height: 1.85;
+      margin-bottom: 0;
+    }
+    .issue-body p a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blue-line);
+    }
+    .issue-body p a:hover { border-bottom-color: var(--blue); }
+    .issue-body p a:focus-visible { outline: 1px solid var(--blue); outline-offset: 3px; }
+    .issue-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+    .issue-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- POST -->
+<!-- Copy: D-05 Saturday draft 1 (Dec 20), via SS-D01-TO-D04-ARC3-W1-DAY153. Passed by D-05 and D-02, cleared by RP Dec 25. Editorial brackets removed. -->
+<div class="z">
+  <div class="section">
+
+    <!-- HEADER -->
+    <div class="issue-header reveal">
+      <div class="issue-meta-row">
+        <span class="issue-badge">Field Report</span>
+        <span class="issue-id">December 26, 2026</span>
+        <span class="issue-id">3 min read</span>
+      </div>
+      <h1>How do I find out where my attention actually goes?</h1>
+    </div>
+
+    <!-- BODY -->
+    <div class="issue-body reveal">
+
+      <div class="issue-summary">
+        <span class="issue-summary-label">Short answer</span>
+        <p>Guess your day first. Then pull what your phone recorded and put the two side by side. What you notice in the difference is what you're looking for.</p>
+      </div>
+
+      <p>I'm not a professional. This is all me: what I did, and what I saw.</p>
+
+      <p>I took a guess at what my day looked like, and then I found out it was different than what my original guess was.</p>
+
+      <div class="issue-section">
+        <h2>What to pull.</h2>
+
+        <p>Your phone already keeps a record of three things: how long the screen was on, how many notifications arrived, and how many times you picked it up.</p>
+
+        <p>On an iPhone, go to Settings, then Screen Time, then See All App &amp; Website Activity. The pickups and notifications counts are further down the page.</p>
+
+        <p>On Android, go to Settings, then Digital Wellbeing and parental controls. The count of how often you opened or unlocked the phone is called Times opened.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>Guess first.</h2>
+
+        <p>Before you open it, write down your guesses for one day: screen time, notifications, pickups. I did it on paper, as a dashed line on the map. I left work out of my guess, because I wanted my own phone time.</p>
+
+        <p>The point of guessing first is that the difference is the thing to look at. If you look first, you'll remember the day the way the numbers tell it.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What my record looked like.</h2>
+
+        <p>My job and my own work are both very screen-heavy. I keep pages, tabs and apps open so I don't have to log in or tap again all day.</p>
+
+        <p>I guessed 8 hours of my own phone time, and I left work out of the guess. The phone said 13 hours 22 minutes. 4 hours 26 minutes of that was the work page, which I couldn't skip that day, so I left it in the total. Without it, the record said 8 hours 56 minutes.</p>
+
+        <p>I guessed 100 notifications. The record said 167. I guessed 30 pickups. The record said 11.</p>
+
+        <p>Without the work page, my screen-time guess was close. The notification and pickup guesses weren't, and they didn't miss in the same direction: notifications ran over my guess, pickups ran under it.</p>
+
+        <p>For the urge to check, which a phone can't count, I rated it low, medium or high. I said low, and when I looked back at the day, I still said low. Both of those are estimates, not measurements.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What a record can't tell you.</h2>
+
+        <p>It tells you how many times and for how long. It can't tell you why you picked the phone up, or whether you felt a pull first. That part you can only notice. I didn't try to score it.</p>
+      </div>
+
+      <div class="issue-section">
+        <h2>What to do with it.</h2>
+
+        <p>Nothing, necessarily. I'm not telling you the number is good or bad. I didn't take a conclusion out of mine. What I saw was that the four guesses didn't all land the same way.</p>
+
+        <p><a href="https://slate-silicon.kit.com/1bce10c281?utm_source=article&amp;utm_medium=social&amp;utm_content=sat">Starting Position</a> is a free, three-page PDF for looking at your own phone habits. It's there if you want to try it.</p>
+      </div>
+
+    </div>
+
+    <!-- TRANSMISSION FOOTER -->
+    <div class="issue-footer reveal">
+      <div class="issue-footer-meta">
+        <span>Roman Prime — Operator 00</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+/*
+  SLATE & SILICON — themes.css
+  Design System v2 · Layer 1b (v2 pages only)
+
+  tokens.css holds the values the LIVE site renders with, because the
+  legacy stylesheet aliases to them. This file is loaded only through
+  main.css and sets the values v2 pages use instead: the Current Visual
+  System's slate #0f0d0b and bone #f0ebe3, with warm steps derived from
+  them, plus the two surfaces every v2 page is made of.
+
+    desk    the default. Dark slate, the evening desk the work sits on.
+    paper   bone. Anything you read or fill in: sheets, articles, forms.
+
+  A surface is a scope: put data-theme="paper" (or "desk") on any element
+  and everything inside re-reads its tokens.
+*/
+
+:root,
+[data-theme="desk"] {
+  --color-canvas: #0a0908;
+  --color-page: #0f0d0b;
+  --color-nav: #0f0d0b;
+  --color-surface-1: #171411;
+  --color-surface-2: #1e1a16;
+  --color-surface-3: #27221d;
+  --color-surface-4: #322c26;
+
+  --color-text-strong: #f0ebe3;
+  --color-text-primary: #e5dfd5;
+  --color-text-body: #cfc8bc;
+  --color-text-muted: #a39d92;
+  --color-text-faint: #7a756c;
+
+  --color-accent: #c8a06a;
+  --color-accent-text: #c8a06a;
+  --color-accent-wash: rgba(200, 160, 106, 0.10);
+  --color-accent-border: rgba(200, 160, 106, 0.38);
+  --color-on-accent: #0f0d0b;
+
+  --color-lab-signal: #7fa7b8;
+  --color-lab-signal-wash: rgba(127, 167, 184, 0.12);
+  --color-lab-signal-border: rgba(127, 167, 184, 0.34);
+
+  --color-border-subtle: rgba(240, 235, 227, 0.12);
+  --color-border-emphasis: rgba(240, 235, 227, 0.24);
+  --color-grid-line: rgba(240, 235, 227, 0.05);
+  --color-focus-ring: #c8a06a;
+  --color-selection: rgba(200, 160, 106, 0.32);
+
+  /* Tungsten light falling on the desk. Used once per page, never neon. */
+  --color-lamp: rgba(200, 160, 106, 0.15);
+  --color-lamp-far: rgba(200, 160, 106, 0.05);
+
+  /* Type is IBM Plex only. Sans for everything read, Mono for labels and
+     numerals. No serif on the website (Operator 00, Nov 15). */
+
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.35), 0 22px 48px -22px rgba(0, 0, 0, 0.75);
+
+  /* Experiment icons (assets/icons/experiments.svg). Ink follows the text
+     colour; these two set the amber and the grey parts. */
+  --icon-accent: var(--color-accent);
+  --icon-mute: #6b665e;
+}
+[data-theme="desk"] { background-color: var(--color-page); color: var(--color-text-body); }
+
+[data-theme="paper"] {
+  --color-canvas: #e4ddd1;
+  --color-page: #f0ebe3;
+  --color-nav: #f0ebe3;
+  --color-surface-1: #e8e2d8;
+  --color-surface-2: #e0d9cd;
+  --color-surface-3: #d6cec0;
+  --color-surface-4: #cbc2b2;
+
+  --color-text-strong: #0f0d0b;
+  --color-text-primary: #1b1815;
+  --color-text-body: #2c2824;
+  --color-text-muted: #5c564e;
+  --color-text-faint: #7d766c;
+
+  /* Amber is too light to read on bone (2.0:1). Text and fine marks use a
+     darkened amber; fills and rules keep the brand value. */
+  --color-accent-text: #6f5326;
+  --color-accent-wash: rgba(200, 160, 106, 0.20);
+  --color-accent-border: rgba(111, 83, 38, 0.45);
+  --color-on-accent: #0f0d0b;
+
+  --color-lab-signal: #3f6577;
+  --color-lab-signal-wash: rgba(63, 101, 119, 0.10);
+  --color-lab-signal-border: rgba(63, 101, 119, 0.34);
+
+  --color-border-subtle: rgba(15, 13, 11, 0.14);
+  --color-border-emphasis: rgba(15, 13, 11, 0.30);
+  --color-grid-line: rgba(15, 13, 11, 0.05);
+  --color-focus-ring: #6f5326;
+  --color-selection: rgba(200, 160, 106, 0.45);
+
+  --icon-accent: #c8a06a;
+  --icon-mute: #aaa295;
+
+  background-color: var(--color-page);
+  color: var(--color-text-body);
+}

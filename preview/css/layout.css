@@ -1,0 +1,89 @@
+/*
+  SLATE & SILICON — layout.css
+  Design System v2 · Layer 3
+
+  Layout primitives. They place things; they do not decorate them (no
+  colours, borders or type here). Loaded through /css/main.css.
+
+  Width roles
+    .container-shell    1180px  page chrome and wide compositions
+    .container-index    1100px  grids and listings; matches the nav bar
+    .container-reading   760px  article column
+    .measure             68ch   cap on a block of running text
+    .full-bleed          100%   edge-to-edge band inside any container
+*/
+
+/* ---- Containers ---------------------------------------------------- */
+.container-shell,
+.container-index,
+.container-reading {
+  width: min(var(--container-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+.container-shell   { --container-width: var(--width-shell); }
+.container-index   { --container-width: var(--width-index); }
+.container-reading { --container-width: var(--width-editorial); }
+
+.measure { max-width: var(--measure-reading); }
+
+.full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* ---- Vertical rhythm ----------------------------------------------- */
+/* Section padding. Modifiers change the amount, not the mechanism. */
+.section-flow { padding-block: clamp(3rem, 7vw, 7rem); }
+.section-flow--tight { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.section-flow--open { padding-block: clamp(4.5rem, 11vw, 10rem); }
+
+/* Space between siblings. Set --flow on the parent or on one child. */
+.flow > * + * { margin-block-start: var(--flow, var(--space-6)); }
+.flow--tight { --flow: var(--space-3); }
+.flow--loose { --flow: var(--space-12); }
+
+/* Long-form prose: paragraph rhythm plus extra air above headings. */
+.prose { font-size: var(--text-md); }
+.prose > * + * { margin-block-start: 1.25em; }
+.prose > * + :is(h2, h3, h4) { margin-block-start: 2.2em; }
+.prose > :is(h2, h3, h4) + * { margin-block-start: 0.7em; }
+
+/* ---- Grids --------------------------------------------------------- */
+/* As many equal columns as fit; one column on a phone, no breakpoints. */
+.grid-adaptive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 17rem)), 1fr));
+  gap: var(--grid-gap, var(--space-6));
+}
+
+/* Two unequal columns that stack when the narrow one would get cramped. */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--split-gap, var(--space-12));
+}
+.split > * { flex: 1 1 var(--split-min, 20rem); min-width: 0; }
+.split > .split__wide { flex-grow: 1.8; }
+
+/* Content beside a narrow rail (contents nav, metadata). The rail goes
+   above the content when there is no room for both. */
+.with-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  align-items: flex-start;
+}
+.with-rail > .with-rail__rail { flex: 1 1 14rem; max-width: 100%; }
+.with-rail > .with-rail__main { flex: 999 1 0; min-width: min(100%, 32rem); }
+@media (min-width: 64rem) {
+  .with-rail > .with-rail__rail--sticky { position: sticky; top: 5rem; }
+}
+
+/* A row of small items that wraps (tags, metadata, button groups). */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-3) var(--space-4));
+}
+.cluster--between { justify-content: space-between; }

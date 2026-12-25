@@ -1,0 +1,260 @@
+/*
+  SLATE & SILICON — worksheet.css
+  Design System v2 · Layer 4b
+
+  The desk-and-paper component family. Its source is the product itself:
+  the printed Starting Position and 30-Day Protocol pages, photographed on
+  a dark desk. Every part here is a device that already exists on those
+  pages, rebuilt in HTML so the site looks like what S&S makes.
+
+    1  Type roles      .mark-heading     (type is IBM Plex only)
+    2  Sheet           .sheet            a page of paper lying on the desk
+    3  Field note      .field-note       Operator 00, first person
+    4  Form parts      .check-q .check-row .write-lines .window-boxes
+    5  Tab             .tab-label        the black day / phase tab
+    6  Stack map       .stack-map        experiments across 30 days
+    7  Index row       .index-row        label, title, summary, link
+    8  Product         .product          a real product shot and its facts
+    9  Numbered moves  .moves
+    10 Icons           .icon (experiment icons and the four gap shapes)
+*/
+
+/* ==== 1. Type roles ================================================= */
+/* Worksheet heading: bold caps with a short amber stroke under its start,
+   exactly as printed on the product pages. */
+.mark-heading {
+  padding-block-end: 0.45em;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 2.25rem 3px no-repeat;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* ==== 2. Sheet ====================================================== */
+/* Use with data-theme="paper". Square corners: it is paper. */
+.sheet {
+  position: relative;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+  background-color: var(--color-page);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+  box-shadow: var(--shadow-sheet);
+  color: var(--color-text-body);
+}
+.sheet > * + * { margin-block-start: var(--space-6); }
+.sheet__head,
+.sheet__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-6);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sheet__head { padding-block-end: var(--space-3); border-bottom: 1px solid var(--color-border-subtle); }
+.sheet__foot { padding-block-start: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+.sheet--compact { padding: clamp(1rem, 2.2vw, 1.75rem); font-size: var(--text-sm); }
+.sheet--compact > * + * { margin-block-start: var(--space-4); }
+
+/* ==== 3. Field note ================================================= */
+.field-note {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+}
+.field-note > * + * { margin-block-start: var(--space-2); }
+.field-note__label {
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.field-note__text {
+  color: var(--color-text-primary);
+  font-size: 1.05em;
+  font-style: italic;
+  line-height: 1.5;
+}
+.field-note__by { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* ==== 4. Form parts ================================================= */
+/* Shown as a picture of the worksheet, not as a working form. */
+.check-q { color: var(--color-text-strong); font-weight: 600; }
+.check-q > span { color: var(--color-text-muted); font-family: var(--font-mono); font-weight: 400; margin-inline-end: 0.4em; }
+.check-row { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); padding: 0; margin-block-start: var(--space-2); list-style: none; }
+.check-row li { margin: 0; }
+.check-row li::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-end: 0.5em;
+  border: 1px solid var(--color-text-muted);
+  vertical-align: -0.08em;
+}
+.write-lines { height: 6.5rem; background: repeating-linear-gradient(to bottom, transparent 0 1.55rem, var(--color-border-emphasis) 1.55rem calc(1.55rem + 1px)); }
+
+/* ==== 5. Tab ======================================================== */
+/* The black tab printed on the day pages ("DAY 8 / EXPERIMENT 01"). */
+.tab-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-text-strong);
+  color: var(--color-page);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.tab-label b { color: var(--color-accent); font-weight: 500; }
+
+/* ==== 6. Stack map ================================================== */
+/* One row per experiment, one column per day (30). Positions come from
+   --from / --to on each run, so the HTML states the days in plain numbers.
+     .stack-map__run     its own days (filled)
+     .stack-map__within  falls somewhere inside these days (rings)
+     .stack-map__on      stays on in the background (line)             */
+.stack-map { --name-col: minmax(9.5rem, 15rem); --tag-col: 6.5rem; container-type: inline-size; }
+.stack-map__row,
+.stack-map__scale {
+  display: grid;
+  grid-template-columns: var(--name-col) minmax(0, 1fr) var(--tag-col);
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+}
+.stack-map__row { padding-block: 0.3rem; border-top: 1px solid var(--color-border-subtle); }
+.stack-map__name { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; color: var(--color-text-primary); font-size: var(--text-sm); }
+.stack-map__name a { color: inherit; }
+.stack-map__tag { color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.06em; text-transform: uppercase; text-align: end; }
+.stack-map__track {
+  position: relative;
+  height: 1.25rem;
+  background-image: radial-gradient(circle, var(--color-border-emphasis) 1.2px, transparent 1.7px);
+  background-size: calc(100% / 30) 100%;
+}
+.stack-map__run,
+.stack-map__within,
+.stack-map__on,
+.stack-map__phase {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc((var(--from) - 1) / 30 * 100%);
+  width: calc((var(--to) - var(--from) + 1) / 30 * 100%);
+}
+.stack-map__run,
+.stack-map__within { background-size: calc(100% / (var(--to) - var(--from) + 1)) 100%; }
+.stack-map__run { background-image: radial-gradient(circle, var(--color-accent-text) 3.4px, transparent 4px); }
+.stack-map__within { background-image: radial-gradient(circle, var(--color-page) 2.2px, var(--color-accent-text) 2.5px 3.5px, transparent 4px); }
+.stack-map__on { background: linear-gradient(var(--color-accent-border), var(--color-accent-border)) center / 100% 1px no-repeat; }
+
+.stack-map__scale { padding-block-end: var(--space-2); }
+.stack-map__phases { position: relative; height: 2.6rem; }
+.stack-map__phase {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 0.3rem 0.35rem;
+  border-inline-start: 1px solid var(--color-border-emphasis);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.stack-map__phase b { color: var(--color-text-strong); font-weight: 500; }
+.stack-map__legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); padding: 0; margin-block-start: var(--space-4); list-style: none; color: var(--color-text-muted); font-size: var(--text-sm); }
+.stack-map__legend li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.stack-map__key { position: relative; flex: none; width: 1.5rem; height: 1rem; --from: 1; --to: 1; }
+.stack-map__key > * { inset-inline-start: 0; width: 100%; }
+/* Sized by the map's own width, so it adapts inside a narrow column too. */
+@container (max-width: 46rem) {
+  .stack-map__phase span { display: none; }
+}
+@container (max-width: 34rem) {
+  .stack-map__row, .stack-map__scale { grid-template-columns: minmax(0, 1fr) auto; }
+  .stack-map__track, .stack-map__phases { grid-column: 1 / -1; grid-row: 2; }
+  .stack-map__scale > :first-child { display: none; }
+}
+
+/* ==== 7. Index row ================================================== */
+/* A line in an index: small label, large title, one or two sentences,
+   a link. No box. Used for the homepage paths and for article lists. */
+.index-list { padding: 0; list-style: none; border-bottom: 1px solid var(--color-border-emphasis); }
+.index-list > li { margin: 0; border-top: 1px solid var(--color-border-emphasis); }
+.index-row { display: grid; gap: var(--space-2); padding-block: var(--space-6); color: inherit; text-decoration: none; }
+.index-row__label { color: var(--color-accent-text); font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.index-row__title { color: var(--color-text-strong); font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.14; }
+.index-row__body { color: var(--color-text-muted); max-width: 52ch; }
+.index-row__go { color: var(--color-accent-text); font-weight: 500; }
+.index-row:hover .index-row__title { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+@media (min-width: 60rem) {
+  .index-row {
+    grid-template-columns: 10rem minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: "label title body" "label title go";
+    column-gap: var(--space-12);
+    align-items: start;
+  }
+  .index-row__label { grid-area: label; padding-block-start: 0.7em; }
+  .index-row__title { grid-area: title; }
+  .index-row__body { grid-area: body; padding-block-start: 0.3em; }
+  .index-row__go { grid-area: go; }
+}
+/* Quieter variant for archives: smaller sans title. */
+.index-row--quiet { padding-block: var(--space-4); }
+.index-row--quiet .index-row__title { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; line-height: var(--leading-snug); }
+.index-row--quiet .index-row__label { color: var(--color-text-muted); padding-block-start: 0.35em; }
+.index-row--quiet .index-row__body { padding-block-start: 0.1em; font-size: var(--text-sm); }
+
+/* ==== 8. Product ==================================================== */
+.product { display: grid; grid-template-rows: auto 1fr; color: inherit; text-decoration: none; }
+.product__shot { overflow: hidden; background: var(--color-surface-1); aspect-ratio: 4 / 3; }
+.product__shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--motion-standard); }
+.product:hover .product__shot img { transform: scale(1.02); }
+.product__body { display: grid; align-content: start; gap: var(--space-2); padding-block-start: var(--space-4); }
+.product__title { color: var(--color-text-strong); font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); }
+.product__desc { color: var(--color-text-muted); }
+.product__go { color: var(--color-accent-text); font-weight: 500; }
+.product:hover .product__title { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; }
+
+/* ==== 9. Numbered moves ============================================= */
+.moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-8) var(--space-12); padding: 0; list-style: none; counter-reset: move; }
+.moves > li { margin: 0; counter-increment: move; }
+.moves > li::before {
+  content: counter(move, decimal-leading-zero);
+  display: block;
+  margin-block-end: var(--space-3);
+  padding-block-end: var(--space-3);
+  border-bottom: 1px solid var(--color-border-emphasis);
+  color: var(--color-accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.moves__label { color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.moves__title { margin-block: var(--space-1) var(--space-2); color: var(--color-text-strong); font-size: var(--text-xl); font-weight: 600; line-height: var(--leading-snug); }
+.moves__body { color: var(--color-text-muted); }
+
+/* ==== 10. Icons ===================================================== */
+/* <svg class="icon icon--md" aria-hidden="true"><use href="/assets/icons/experiments.svg#exp-03"/></svg>
+   Always next to a visible name, so the icon itself is hidden from screen
+   readers. Ink takes the text colour; --icon-accent / --icon-mute come
+   from the surface (themes.css). */
+.icon { display: inline-block; flex: none; width: 1.5rem; height: 1.5rem; color: var(--color-text-strong); vertical-align: middle; overflow: visible; }
+.icon--sm { width: 1.25rem; height: 1.25rem; }
+.icon--md { width: 2.25rem; height: 2.25rem; }
+.icon--lg { width: 4rem; height: 4rem; }
+.icon--xl { width: 6rem; height: 6rem; }

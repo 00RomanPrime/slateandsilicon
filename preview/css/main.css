@@ -1,0 +1,32 @@
+/*
+  SLATE & SILICON — main.css
+  DESIGN SYSTEM V2 ENTRYPOINT
+
+  A migrated page links this ONE file (after the Google Fonts link) and
+  nothing else. It does not link styles.css or system.css.
+
+    <link rel="stylesheet" href="/css/main.css">
+
+  Load order is the cascade order. Later layers may override earlier ones;
+  never the reverse.
+
+    1 tokens.css      custom properties (the live site's values)
+    1b themes.css     v2 values and the desk / paper surfaces
+    2 base.css        element defaults, focus, skip link, reduced motion
+    3 layout.css      containers, rhythm, grids
+    4 components.css  nav, footer, labels, cards, notes, steps ...
+    4b worksheet.css  the desk-and-paper family: sheet, stack map, field note ...
+    5 pages.css       page-family composition
+
+  legacy.css is deliberately absent: its global resets (uppercase
+  headings, zeroed margins, fixed overlays) would override layers 2-5.
+
+  @import must stay first in the file: nothing but comments above it.
+*/
+@import url("tokens.css");
+@import url("themes.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("worksheet.css");
+@import url("pages.css");

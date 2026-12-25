@@ -1,0 +1,150 @@
+/*
+  SLATE & SILICON — base.css
+  Design System v2 · Layer 2
+
+  Element defaults for v2 pages. Element selectors and a few utilities
+  only: no page or component classes. Loaded through /css/main.css;
+  legacy pages never load this file.
+
+  Deliberate differences from legacy.css:
+    - no blanket * { margin: 0; padding: 0 }: long-form content keeps
+      list indents and gets a predictable vertical rhythm instead
+    - links are underlined by default; components opt out
+    - headings are sentence case (no forced uppercase)
+    - visible :focus-visible ring, skip link, reduced-motion handling
+    - no fixed full-page grid or noise overlays on <body>
+*/
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;   /* anchor targets clear the sticky nav */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-page);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--color-selection); color: var(--color-text-strong); }
+
+/* ---- Headings ------------------------------------------------------ */
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--color-text-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); line-height: var(--leading-snug); }
+h4 { font-size: var(--text-lg); line-height: var(--leading-snug); }
+
+/* ---- Text ---------------------------------------------------------- */
+p, ul, ol, dl, blockquote, figure, pre, table { margin: 0; }
+p { text-wrap: pretty; }
+
+ul, ol { padding-inline-start: 1.25em; }
+li + li { margin-block-start: var(--space-2); }
+li::marker { color: var(--color-text-muted); }
+
+blockquote {
+  padding-inline-start: var(--space-6);
+  border-inline-start: 2px solid var(--color-accent-border);
+  color: var(--color-text-primary);
+}
+
+hr {
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+small { font-size: var(--text-sm); }
+strong, b { font-weight: 600; color: var(--color-text-primary); }
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* ---- Links --------------------------------------------------------- */
+/* Affordance is the underline, not colour alone. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-accent-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--duration-fast) var(--motion-standard),
+              color var(--duration-fast) var(--motion-standard);
+}
+a:hover { color: var(--color-text-strong); text-decoration-color: var(--color-accent); }
+
+/* ---- Media and forms ----------------------------------------------- */
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+th { color: var(--color-text-primary); font-weight: 600; }
+
+/* ---- Focus --------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ---- Accessibility utilities --------------------------------------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* First element in <body>: <a class="skip-link" href="#main">Skip to content</a> */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 2000;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---- Motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

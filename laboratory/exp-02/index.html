@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXP-02 — The Expanse Hour | Slate &amp; Silicon</title>
+  <meta name="description" content="One hour away from your digital surfaces, with no agenda. EXP-02: The Expanse Hour.">
+  <link rel="canonical" href="https://slateandsilicon.com/laboratory/exp-02/">
+  <meta name="keywords" content="screen free hour, time away from phone, phone habits, digital detox">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="EXP-02 — The Expanse Hour | Slate &amp; Silicon">
+  <meta property="og:description" content="One hour away from your digital surfaces, with no agenda. EXP-02: The Expanse Hour.">
+  <meta property="og:url" content="https://slateandsilicon.com/laboratory/exp-02/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="EXP-02 — The Expanse Hour | Slate &amp; Silicon">
+  <meta name="twitter:description" content="One hour away from your digital surfaces, with no agenda. EXP-02: The Expanse Hour.">
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .exp-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .exp-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .exp-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .exp-ack {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      font-style: italic;
+      margin-top: 1.5rem;
+    }
+
+    .exp-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .exp-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .exp-body p:last-child { margin-bottom: 0; }
+
+    .exp-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .exp-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .exp-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .exp-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 24ch;
+    }
+
+    .exp-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 2rem 2rem 2rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .exp-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .exp-block p:last-child { margin-bottom: 0; }
+    .exp-block strong { color: var(--bone); font-weight: 400; }
+    .exp-block em { font-style: italic; color: var(--bone); }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .exp-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .exp-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+
+    /* field photo (EXP-06) */
+    .exp-figure { margin: 2rem 0; }
+    .exp-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- EXP PAGE -->
+<div class="z">
+  <div class="section">
+
+    <a href="/laboratory/" class="back-link">← The Laboratory</a>
+
+    <!-- HEADER -->
+    <div class="exp-header reveal">
+      <div class="exp-meta-row">
+        <span class="exp-badge">EXP-02</span>
+        <span class="exp-id">The Expanse Hour</span>
+      </div>
+      <h1>One hour. No agenda.</h1>
+      <p class="exp-lede">
+        Time you set aside on purpose, away from your digital surfaces.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="exp-body reveal">
+
+      <span class="exp-section-label" style="margin-top: clamp(3rem, 6vw, 5rem); display: block;">EXP-02 // The Experiment</span>
+
+      <p>This is the experiment as it runs in the 30-Day Attention Recovery Protocol.</p>
+      <p>In the 7-Day Calibration, it's one hour on day six, the same day the feeds close.</p>
+
+      <div class="exp-block">
+        <p><strong>Purpose:</strong> Build a direct contrast against ordinary digital behavior by spending one full hour in direct life.</p>
+
+        <p><strong>Duration:</strong> Five sessions.</p>
+
+        <p><strong>Condition:</strong> One hour without a phone, computer, television, digital audio, messages, or practical screen use. Walk, read something physical, cook, rest, sit outside, make or repair something, or do nothing in particular.</p>
+
+        <p><strong>Exceptions:</strong> Immediate safety, medical need, and emergency communication come first.</p>
+
+        <p><strong>Not productivity time:</strong> Not a work block, a catch-up session, or a backlog-clearing session. Pick a workable hour, and don't hide it in the last minutes of the day.</p>
+
+        <p><strong>Observe:</strong> What the hour feels like when digital noise is absent.</p>
+
+        <p><strong>Record:</strong> How you spent the hour, what it felt like, and what you noticed that the screen would normally have covered.</p>
+
+        <p><strong>Close with one plain finding:</strong> </p>
+
+        <p>The Hour helped most when ___.</p>
+
+        <p>The Hour failed when ___.</p>
+
+        <p><strong>Close / Carry:</strong> The measured experiment closes after the fifth session. The hour remains available afterward. It does not become an automatic daily requirement.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Operator 00 // How I Run It</span>
+
+        <p>My first passion is cooking. I was a chef in my past life, but I tinker. There's endless combinations. I have a spice rack. I have an herb rack.</p>
+
+        <p>I'm not the idea guy. I'm the execution person. Ideas don't take shape until they're written down or formed in a line.</p>
+
+        <p>I have a rough sort of outline, which would be the ingredients, and outcome, which is food. Everything else in between, I figure out where I'm going as I work manually through it, and comb through my internal Rolodex of things I know how to make and things that I would like to try, and spend the time doing that.</p>
+
+        <p>It doesn't have to be the same time every day.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // The First Time</span>
+
+        <p>It was early evening, late afternoon, and I'd realized I had spent most of the day either on my computer or on my game or on my phone, all three of them going at any given time.</p>
+
+        <p>I needed a break. Not because I was tired or sleepy or bored, but a sort of a self-check. Let me do something different.</p>
+
+        <p>So I shut off the game, shut off the computer, put my phone on the charger on the other side of the room, and just kind of, nothing. I mulled around. I looked at a couple of things that I own, my Lego set. I saw a loose door jamb, grabbed a nail, grabbed a hammer, made sure it was straight. Made sure I had no laundry in the dryer.</p>
+
+        <p>Just kind of nothing. Intentionally walked away and physically did something different.</p>
+
+        <p>It wasn't intentionally an hour. It was time away that wound up being close enough to an hour that I made it part of my routine.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // The Urge</span>
+
+        <p>The urge to go back, no. It was in the back of my mind that this was time set aside from the digital surface in front of me.</p>
+
+        <p>Am I missing something? Did I forget something? Is someone messaging me? No. It was intentional time away from digital.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // Yours</span>
+
+        <p>There's no agenda. It's not one hour of catching up for work or one hour to straighten out the house. If that's what you wind up doing with your expanse hour, that's perfectly fine.</p>
+      </div>
+
+      <div class="exp-section">
+        <h2>One Plain Finding</h2>
+
+        <div class="exp-block">
+        <p>The Hour helped most when I didn't use it out of fatigue, or "oh my gosh, I got to get up and do something." When I intentionally said, you know what? I'm going to stop for an hour. I'm going to... and the thought just ends there. That's the beauty of it.</p>
+
+        <p>The Hour failed when I set it aside because I needed to walk away, and while physically I was away from the surface, I was still thinking of what I walked away from. A problem, or something entertaining. That conflict is when it failed.</p>
+
+        <p>It needs to be extremely intentional.</p>
+
+        <p>This is an instrument, not a result. It doesn't promise an outcome, and it doesn't ask you to keep it going.</p>
+        </div>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Roman Prime — Operator 00</span>
+
+        <div class="obs-block">
+          <p>Your expanse is what you do outside of digital surfaces. That's for you.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <div class="exp-footer reveal">
+      <div class="exp-footer-meta">
+        <span>Roman Prime — Operator 00  //  EXP-02</span>
+        <span>Filed: 2026 // Status: Live</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

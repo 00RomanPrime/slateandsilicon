@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXP-07 — Evening Shutdown | Slate &amp; Silicon</title>
+  <meta name="description" content="Screens off at a time you pick, before the day stretches any further. EXP-07: Evening Shutdown.">
+  <link rel="canonical" href="https://slateandsilicon.com/laboratory/exp-07/">
+  <meta name="keywords" content="screens off before bed, evening routine, phone habits, digital detox">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Slate & Silicon">
+  <meta property="og:title" content="EXP-07 — Evening Shutdown | Slate &amp; Silicon">
+  <meta property="og:description" content="Screens off at a time you pick, before the day stretches any further. EXP-07: Evening Shutdown.">
+  <meta property="og:url" content="https://slateandsilicon.com/laboratory/exp-07/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@slate.silicon">
+  <meta name="twitter:title" content="EXP-07 — Evening Shutdown | Slate &amp; Silicon">
+  <meta name="twitter:description" content="Screens off at a time you pick, before the day stretches any further. EXP-07: Evening Shutdown.">
+
+  <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="/logo/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="24x24" href="/logo/favicon-24.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/system.css?v=4">
+
+  <style>
+    .exp-header {
+      max-width: 640px;
+      padding: clamp(4rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-badge {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.14em;
+      color: var(--blue);
+      text-transform: uppercase;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-dim);
+      padding: 3px 9px;
+    }
+
+    .exp-id {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+    }
+
+    .exp-header h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    .exp-lede {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+    }
+
+    .exp-ack {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.8;
+      max-width: 54ch;
+      font-weight: 300;
+      font-style: italic;
+      margin-top: 1.5rem;
+    }
+
+    .exp-body {
+      max-width: 640px;
+      padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    }
+
+    .exp-body p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #c0b8ae;
+      line-height: 1.95;
+      margin-bottom: 1.75rem;
+      font-weight: 300;
+    }
+
+    .exp-body p:last-child { margin-bottom: 0; }
+
+    .exp-body strong {
+      color: var(--bone);
+      font-weight: 400;
+    }
+
+    .exp-body em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    .exp-section {
+      margin: clamp(3rem, 6vw, 5rem) 0 2rem;
+      padding-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--line);
+    }
+
+    .exp-section-label {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .exp-section h2 {
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      margin-bottom: 2rem;
+      max-width: 24ch;
+    }
+
+    .exp-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--blue);
+      padding: 2rem 2rem 2rem 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .exp-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .exp-block p:last-child { margin-bottom: 0; }
+    .exp-block strong { color: var(--bone); font-weight: 400; }
+    .exp-block em { font-style: italic; color: var(--bone); }
+
+    .obs-block {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem 0;
+      margin: 2.5rem 0;
+    }
+
+    .obs-block p {
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .obs-block p:last-child { margin-bottom: 0; }
+
+    .exp-footer {
+      border-top: 1px solid var(--line);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+      max-width: 640px;
+    }
+
+    .exp-footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .exp-footer-meta span {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-bottom: 3rem;
+      transition: color .2s var(--ease);
+    }
+
+    .back-link:hover { color: var(--blue); }
+
+    /* field photo (EXP-06) */
+    .exp-figure { margin: 2rem 0; }
+    .exp-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="logo">
+      <img src="/logo/logo-light.svg" alt="Slate & Silicon">
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="/start-here/">Start Here</a></li>
+        <li><a href="/laboratory/">Laboratory</a></li>
+        <li><a href="/log/">Articles</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+      <a class="nav-cta" href="https://slate-silicon.kit.com/1bce10c281">Get Starting Position</a>
+    </div>
+  </div>
+</nav>
+
+<!-- EXP PAGE -->
+<div class="z">
+  <div class="section">
+
+    <a href="/laboratory/" class="back-link">← The Laboratory</a>
+
+    <!-- HEADER -->
+    <div class="exp-header reveal">
+      <div class="exp-meta-row">
+        <span class="exp-badge">EXP-07</span>
+        <span class="exp-id">Evening Shutdown</span>
+      </div>
+      <h1>Write down the time.</h1>
+      <p class="exp-lede">
+        Screens off at a point you choose, so the day stops stretching.
+      </p>
+    </div>
+
+    <!-- BODY -->
+    <div class="exp-body reveal">
+
+      <span class="exp-section-label" style="margin-top: clamp(3rem, 6vw, 5rem); display: block;">EXP-07 // The Experiment</span>
+
+      <p>This is the experiment as it runs in the 30-Day Attention Recovery Protocol.</p>
+      <p>In the 7-Day Calibration, it's one night, on day five.</p>
+
+      <div class="exp-block">
+        <p><strong>Purpose:</strong> Create a clear end to screen-based visual input so the completed day is not indefinitely extended before rest.</p>
+
+        <p><strong>Duration:</strong> Three consecutive nights.</p>
+
+        <p><strong>Shutdown point:</strong> Before the first night, choose one you can honestly hold: a clock time, or a fixed time before bed. Keep it the same for all three.</p>
+
+        <p><strong>Before shutdown:</strong> Handle what you need a screen for: alarms, messages, schedule checks, essential work, medical or accessibility needs, anything for the morning.</p>
+
+        <p><strong>Condition:</strong> Screens off for the rest of the night: phone, tablet, computer, television, games. Read something physical, rest, get ready for bed, or carry on with anything that needs no screen.</p>
+
+        <p><strong>Passive audio:</strong> It can continue if it needs no ongoing screen interaction.</p>
+
+        <p><strong>Not a sleep requirement:</strong> You don't have to go straight to sleep.</p>
+
+        <p><strong>Observe:</strong> What usually keeps the day digitally open.</p>
+
+        <p><strong>Record:</strong> How often you reached for a screen after shutdown, what kept the day open, what you did instead, and what made it hardest to hold.</p>
+
+        <p><strong>Close with one plain finding:</strong> </p>
+
+        <p>Evening Shutdown helped most when ___.</p>
+
+        <p>Evening Shutdown failed when ___.</p>
+
+        <p><strong>Close / Carry:</strong> The measured experiment closes after the third night. The shutdown remains available as a boundary. It does not become an automatic permanent rule.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Operator 00 // How I Run It</span>
+
+        <p>It's usually an hour before I go to bed. I want to be in bed by 10 o'clock at the latest. I work mornings, get up pretty early. So it would be 9 o'clock. Sometimes it's earlier.</p>
+
+        <p>I always write it down, the time I shut everything off. Basically, the time I walk into the bedroom purposely for sleep, nothing else.</p>
+
+        <p>It's my basic nighttime ritual with a bunch of little extras added. Going to the restroom, do my nightly ritual. Then I come out to where I last was, the computer or the couch, and make sure everything's shut off. Double check that it's shut off, not just sleep or standby mode. Televisions, any screen, basically.</p>
+
+        <p>While I'm still outside of my bedroom, I set my alarm clock, make sure it's on, turn my phone on to do not disturb, and then proceed for the bedroom. Make sure the TV in there is off too.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Two Kinds of Night</span>
+
+        <p>A night where I went to bed intentionally, meaning I was tired, I just turned off the overhead light, turned on the lamp by my bed, and grabbed a book. Picked up my spot and read till I was sleepy.</p>
+
+        <p>On a different type of night, not I want to go to sleep but I need to get to sleep, I continue everything as normal, but on my phone I'll put on a go to sleep podcast. Usually around an hour and a half, two hours.</p>
+
+        <p>I use a short cord, one of those 6-inch cords, and put it just outside of reach, on the outside side of the table, and let it play barely audible.</p>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Observation // When It Doesn't Hold</span>
+
+        <p>Most nights it is pretty difficult to hold it. But most of the time I hold through, not will it, but just kind of not deal with whatever it is that's keeping me awake.</p>
+
+        <p>Restlessness, the thoughts of the day swirling through, what's coming up tomorrow. There are those times where I give it a try, an hour, maybe two, and it just fails. I think, well, I'm not going to go to sleep anytime soon, so I'll turn the TV on or something, and shortly after, I'm asleep.</p>
+
+        <p>I write it down and then try again the next night, as a continuation of the shutdown.</p>
+      </div>
+
+      <div class="exp-section">
+        <h2>One Plain Finding</h2>
+
+        <div class="exp-block">
+        <p>Evening Shutdown helped most when I'm just digitally overloaded. Intentionally shutting everything down and setting myself up for no screens and no devices helps me feel like I'm going to lay down and get some rest, instead of lay in bed until I fall asleep. More intentional.</p>
+
+        <p>Evening Shutdown failed when my restlessness, or my inability to fall asleep, is not device related. Stress from the day, something keeping my attention from the day, thinking about what's coming tomorrow. Will alone is not going to take care of it.</p>
+
+        <p>This is an instrument, not a result. It doesn't promise an outcome, and it doesn't ask you to keep it going.</p>
+        </div>
+      </div>
+
+      <div class="exp-section">
+        <span class="exp-section-label">Field Note // Roman Prime — Operator 00</span>
+
+        <div class="obs-block">
+          <p>A half step is still a step in the right direction.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGE FOOTER -->
+    <div class="exp-footer reveal">
+      <div class="exp-footer-meta">
+        <span>Roman Prime — Operator 00  //  EXP-07</span>
+        <span>Filed: 2026 // Status: Live</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="z">
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/slate.silicon/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/slate.silicon/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><a href="https://tiktok.com/@slate.silicon" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://www.youtube.com/@slate.silicon" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.pinterest.com/slateandsilicon/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="/store/">Store</a></li>
+    <li><a href="/privacy/">Privacy</a></li>
+    <li><a href="/terms/">Terms</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/FAQ/">FAQ</a></li>
+  </ul>
+  <span class="footer-copy">© 2026 Slate &amp; Silicon. All systems operational.</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
